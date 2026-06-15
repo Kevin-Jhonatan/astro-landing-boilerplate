@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Astro Landing Template</title>
+	<meta name="description" content="Modern landing page template built with Astro, Alpine.js and Tailwind CSS." />
+	<meta name="keywords" content="Astro, Alpine.js, Tailwind CSS, Landing Page, Template" />
+	<meta name="author" content="Kevin Jhonatan" />
+	<meta name="generator" content={Astro.generator} />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Astro Landing Template" />
+	<meta property="og:description" content="Modern landing page template built with Astro, Alpine.js and Tailwind CSS."/>
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Astro Landing Template"/>
+	<meta name="twitter:description"content="Modern landing page template built with Astro, Alpine.js and Tailwind CSS." />
+	<link rel="icon" href="/favicon.ico" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+	<script is:inline>
+		if (localStorage.getItem('theme') === 'dark') {
+			document.documentElement.classList.add('dark');
+		}
+	</script>
+
+	<script>
+		document.addEventListener('alpine:init', () => {
+			Alpine.store('darkMode', {
+				on: document.documentElement.classList.contains('dark'),
+				toggle(this: { on: boolean }) {
+					this.on = !this.on;
+					document.documentElement.classList.toggle('dark', this.on);
+					localStorage.setItem('theme', this.on ? 'dark' : 'light');
+				}
+			});
+		});
+	</script>
+</head>
+
+<body>
+<slot />
+</body>
+</html>
