@@ -1,0 +1,43 @@
+---
+import BenefitCard from './BenefitCard.astro';
+
+interface Benefit {
+	number: string;
+	title: string;
+	description: string;
+}
+
+interface Props {
+	id?: string;
+	eyebrow?: string;
+	title?: string;
+	description?: string;
+	items?: Benefit[];
+	class?: string;
+}
+
+const {
+	id = 'beneficios',
+	eyebrow = 'Más que un plan',
+	title = 'Una membresía que trabaja contigo.',
+	description = 'Beneficios claros, acceso sin fricción y libertad para elegir cómo continuar.',
+	items = [
+		{ number: '01', title: 'Acceso al instante', description: 'Empieza a disfrutar tus recursos y ventajas desde que activas tu plan.' },
+		{ number: '02', title: 'Novedades incluidas', description: 'Tu membresía evoluciona con nuevos contenidos y mejoras.' },
+		{ number: '03', title: 'Elige tu ritmo', description: 'Paga mensual o anualmente y cambia de plan según tus necesidades.' },
+		{ number: '04', title: 'Sin permanencia', description: 'Tú decides. Puedes cancelar tu renovación cuando quieras.' },
+	],
+	class: className = '',
+} = Astro.props;
+---
+
+<section id={id} class:list={['mx-auto max-w-[1200px] scroll-mt-32 px-4 py-16 sm:py-20', className]}>
+	<div class="max-w-2xl">
+		<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">{eyebrow}</p>
+		<h2 class="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-5xl">{title}</h2>
+		<p class="mt-4 text-base leading-7 text-black/60 dark:text-white/60">{description}</p>
+	</div>
+	<div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+		{items.map((item) => <BenefitCard {...item} />)}
+	</div>
+</section>

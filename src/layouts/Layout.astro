@@ -1,22 +1,65 @@
 ---
 import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+	siteName?: string;
+	socialImage?: string;
+	socialImageAlt?: string;
+	ogType?: 'website' | 'article';
+	publishedTime?: Date | string;
+	articleSection?: string;
+	articleTags?: string[];
+	preloadImage?: string;
+	noindex?: boolean;
+}
+
+const {
+	title = 'Astro Landing Template',
+	description = 'Base moderna y reutilizable para crear landing pages con Astro, Alpine.js y Tailwind CSS.',
+	siteName = 'My App',
+	socialImage = '/videos/hero-demo-poster.jpg',
+	socialImageAlt = 'Fotograma de demostración del lanzamiento y órbita del telescopio James Webb, NASA.',
+	ogType = 'website',
+	publishedTime,
+	articleSection,
+	articleTags = [],
+	preloadImage,
+	noindex = false,
+} = Astro.props;
+
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const absoluteSocialImage = Astro.site ? new URL(socialImage, Astro.site).href : socialImage;
+const publishedTimeValue = publishedTime instanceof Date ? publishedTime.toISOString() : publishedTime;
 ---
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="es" class="scroll-smooth">
 <head>
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>Astro Landing Template</title>
-	<meta name="description" content="Modern landing page template built with Astro, Alpine.js and Tailwind CSS." />
-	<meta name="keywords" content="Astro, Alpine.js, Tailwind CSS, Landing Page, Template" />
+	<title>{title}</title>
+	<meta name="description" content={description} />
+	<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
 	<meta name="author" content="Kevin Jhonatan" />
 	<meta name="generator" content={Astro.generator} />
-	<meta property="og:type" content="website" />
-	<meta property="og:title" content="Astro Landing Template" />
-	<meta property="og:description" content="Modern landing page template built with Astro, Alpine.js and Tailwind CSS."/>
+	{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+	{preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+	<meta property="og:type" content={ogType} />
+	<meta property="og:site_name" content={siteName} />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
+	{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+	<meta property="og:image" content={absoluteSocialImage} />
+	<meta property="og:image:alt" content={socialImageAlt} />
+	{ogType === 'article' && publishedTimeValue && <meta property="article:published_time" content={publishedTimeValue} />}
+	{ogType === 'article' && articleSection && <meta property="article:section" content={articleSection} />}
+	{ogType === 'article' && articleTags.map((tag) => <meta property="article:tag" content={tag} />)}
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="Astro Landing Template"/>
-	<meta name="twitter:description"content="Modern landing page template built with Astro, Alpine.js and Tailwind CSS." />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
+	<meta name="twitter:image" content={absoluteSocialImage} />
+	<meta name="twitter:image:alt" content={socialImageAlt} />
 	<link rel="icon" href="/favicon.ico" />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -26,21 +69,9 @@ import '../styles/global.css';
 		}
 	</script>
 
-	<script>
-		document.addEventListener('alpine:init', () => {
-			Alpine.store('darkMode', {
-				on: document.documentElement.classList.contains('dark'),
-				toggle(this: { on: boolean }) {
-					this.on = !this.on;
-					document.documentElement.classList.toggle('dark', this.on);
-					localStorage.setItem('theme', this.on ? 'dark' : 'light');
-				}
-			});
-		});
-	</script>
 </head>
 
-<body>
+<body class="flex min-h-screen flex-col bg-white text-black transition-colors duration-200 dark:bg-black dark:text-white">
 <slot />
 </body>
 </html>

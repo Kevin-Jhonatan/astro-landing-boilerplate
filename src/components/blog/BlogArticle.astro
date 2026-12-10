@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PostReaction from './PostReaction.astro';
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const dateLabel = post.data.publishedAt.toLocaleDateString('es-ES', {
+	day: 'numeric',
+	month: 'long',
+	year: 'numeric',
+	timeZone: 'UTC',
+});
+---
+
+<article class="group mx-auto max-w-[800px] px-4 pb-20 pt-10 sm:pb-28 sm:pt-14">
+	<a class="group inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-black/60 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current dark:text-white/60 dark:hover:text-white" href="/blog/">
+		<svg class="h-4 w-4 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+			<path d="M16 10H4m5 5-5-5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+		</svg>
+		<span class="underline decoration-transparent underline-offset-4 transition-[text-decoration-color] group-hover:decoration-current group-focus-visible:decoration-current">Todas las novedades</span>
+	</a>
+	<header class="mt-8">
+		<p class="text-xs font-semibold uppercase tracking-[0.16em] text-black/55 dark:text-white/55">{post.data.category}</p>
+		<h1 class="mt-4 text-4xl font-semibold tracking-[-0.06em] sm:text-5xl">{post.data.title}</h1>
+		<p class="mt-5 text-lg leading-8 text-black/60 dark:text-white/60">{post.data.description}</p>
+		<div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-black/55 dark:text-white/55">
+			<time class="inline-flex items-center gap-2 transition-colors group-hover:text-black dark:group-hover:text-white" datetime={post.data.publishedAt.toISOString()}>
+				<svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+					<rect x="3" y="4.5" width="14" height="13" rx="2" />
+					<path stroke-linecap="round" d="M6.5 2.5v4M13.5 2.5v4M3 8.5h14" />
+				</svg>
+				{dateLabel}
+			</time>
+			<span aria-hidden="true">·</span>
+			<span>{post.data.author}</span>
+			<PostReaction />
+		</div>
+	</header>
+	<div class="py-8 text-base leading-8 text-black/75 dark:text-white/75 [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-semibold [&_li]:mt-2 [&_p]:mt-5 [&_ul]:mt-5 [&_ul]:list-disc [&_ul]:pl-6">
+		<slot />
+	</div>
+	{post.data.tags.length > 0 && (
+		<ul class="flex flex-wrap gap-2 border-t border-black/10 pt-6 dark:border-white/10" aria-label="Temas de esta novedad">
+			{post.data.tags.map((tag) => (
+				<li class="rounded-full bg-black/[0.04] px-3 py-1 text-xs text-black/60 dark:bg-white/[0.08] dark:text-white/60">{tag}</li>
+			))}
+		</ul>
+	)}
+</article>

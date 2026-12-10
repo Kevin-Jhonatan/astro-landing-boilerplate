@@ -1,0 +1,48 @@
+---
+interface Testimonial {
+	quote: string;
+	name: string;
+	role: string;
+}
+
+interface Props {
+	id?: string;
+	eyebrow?: string;
+	title?: string;
+	description?: string;
+	items?: Testimonial[];
+	class?: string;
+}
+
+const {
+	id = 'opiniones',
+	eyebrow = 'Experiencias de la comunidad',
+	title = 'Ideas que avanzan con los recursos adecuados.',
+	description = 'Una membresía que acompaña a personas creativas y equipos en distintas etapas de sus proyectos.',
+	items = [
+		{ quote: 'Encontré una buena base para organizar mi proyecto y pasar más rápido de la idea a la acción.', name: 'Lucía M.', role: 'Diseñadora independiente' },
+		{ quote: 'Tener los recursos en un solo lugar me ayuda a mantener el ritmo y enfocarme en crear.', name: 'Mateo R.', role: 'Creador de contenido' },
+		{ quote: 'El plan para equipos nos dio una forma más clara de compartir materiales y trabajar juntos.', name: 'Sofía P.', role: 'Líder de estudio creativo' },
+	],
+	class: className = '',
+} = Astro.props;
+---
+
+<section id={id} class:list={['mx-auto max-w-[1200px] scroll-mt-32 px-4 py-16 sm:py-20', className]}>
+	<div class="max-w-2xl">
+		<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">{eyebrow}</p>
+		<h2 class="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-5xl">{title}</h2>
+		<p class="mt-4 text-base leading-7 text-black/60 dark:text-white/60">{description}</p>
+	</div>
+	<div class="mt-10 grid gap-4 md:grid-cols-3">
+		{items.map((item) => (
+			<figure class="flex h-full flex-col rounded-3xl bg-black/[0.03] p-6 dark:bg-white/[0.04] sm:p-8">
+				<blockquote class="flex-1 text-base leading-7">“{item.quote}”</blockquote>
+				<figcaption class="mt-8 border-t border-black/10 pt-5 dark:border-white/10">
+					<p class="font-semibold">{item.name}</p>
+					<p class="mt-1 text-sm text-black/55 dark:text-white/55">{item.role}</p>
+				</figcaption>
+			</figure>
+		))}
+	</div>
+</section>

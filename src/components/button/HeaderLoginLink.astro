@@ -1,0 +1,13 @@
+---
+import ActionLink from './ActionLink.astro';
+
+interface Props {
+	href?: string;
+	compact?: boolean;
+	class?: string;
+}
+
+const { href = '/login', compact = false, class: className = '' } = Astro.props;
+---
+
+<ActionLink href={href} label="Ingresar" compact={compact} newTab class={className} />

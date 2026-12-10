@@ -1,0 +1,64 @@
+---
+type InputType = 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number';
+
+interface Props {
+	name: string;
+	label: string;
+	type?: InputType;
+	id?: string;
+	placeholder?: string;
+	autocomplete?: string;
+	required?: boolean;
+	disabled?: boolean;
+	hint?: string;
+	error?: string;
+	value?: string;
+	class?: string;
+}
+
+const {
+	name,
+	label,
+	type = 'text',
+	id = name,
+	placeholder,
+	autocomplete,
+	required = false,
+	disabled = false,
+	hint,
+	error,
+	value,
+	class: className = '',
+} = Astro.props;
+
+const hintId = `${id}-hint`;
+const errorId = `${id}-error`;
+const describedBy = [hint && hintId, error && errorId].filter(Boolean).join(' ') || undefined;
+---
+
+<div class:list={['grid gap-2', className]}>
+	<label for={id} class="text-sm font-medium">
+		{label}
+		{required && <span aria-hidden="true" class="ml-1 text-black/60 dark:text-white/60">*</span>}
+	</label>
+	<input
+		id={id}
+		name={name}
+		type={type}
+		placeholder={placeholder}
+		autocomplete={autocomplete}
+		required={required}
+		disabled={disabled}
+		value={value}
+		aria-invalid={Boolean(error)}
+		aria-describedby={describedBy}
+		class:list={[
+			'min-h-12 w-full rounded-xl border bg-white px-4 text-sm text-black outline-none transition-colors placeholder:text-black/60 focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-black dark:text-white dark:placeholder:text-white/65',
+			error
+				? 'border-red-600 focus-visible:border-red-600 focus-visible:ring-red-600 dark:border-red-400 dark:focus-visible:border-red-400 dark:focus-visible:ring-red-400'
+				: 'border-black/15 focus-visible:border-black focus-visible:ring-black dark:border-white/20 dark:focus-visible:border-white dark:focus-visible:ring-white',
+		]}
+	/>
+	{hint && <p id={hintId} class="text-sm text-black/60 dark:text-white/60">{hint}</p>}
+	{error && <p id={errorId} class="text-sm text-red-700 dark:text-red-300" role="alert">{error}</p>}
+</div>

@@ -1,0 +1,52 @@
+---
+import { comparisonFeatures, subscriptionPlans, type SubscriptionPlan } from '../../data/subscription-plans';
+
+interface Props {
+	id?: string;
+	eyebrow?: string;
+	title?: string;
+	description?: string;
+	plans?: SubscriptionPlan[];
+	class?: string;
+}
+
+const {
+	id = 'comparacion',
+	eyebrow = 'Compara tus opciones',
+	title = 'Encuentra el nivel que necesitas.',
+	description = 'Revisa de un vistazo qué incluye cada plan y elige con claridad.',
+	plans = subscriptionPlans,
+	class: className = '',
+} = Astro.props;
+---
+
+<section id={id} class:list={['mx-auto w-full min-w-0 max-w-[1200px] scroll-mt-32 px-4 py-16 sm:py-20', className]}>
+	<div class="max-w-2xl">
+		<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">{eyebrow}</p>
+		<h2 class="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-5xl">{title}</h2>
+		<p class="mt-4 text-base leading-7 text-black/60 dark:text-white/60">{description}</p>
+	</div>
+	<p class="mt-6 text-xs text-black/60 dark:text-white/65 sm:hidden">Desliza horizontalmente para comparar todos los planes.</p>
+	<div class="mt-8 overflow-x-auto rounded-2xl border border-black/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current dark:border-white/10" role="region" tabindex="0" aria-label="Tabla comparativa de planes">
+		<table class="w-full min-w-[760px] border-collapse text-left text-sm">
+			<caption class="sr-only">Características incluidas en cada plan</caption>
+			<thead class="bg-black/[0.03] dark:bg-white/[0.04]">
+				<tr>
+					<th scope="col" class="px-5 py-4 font-medium text-black/55 dark:text-white/55">Incluye</th>
+					{plans.map((plan) => <th scope="col" class="px-5 py-4 font-semibold">{plan.title}</th>)}
+				</tr>
+			</thead>
+			<tbody class="divide-y divide-black/10 dark:divide-white/10">
+				{comparisonFeatures.map((feature) => (
+					<tr>
+						<th scope="row" class="px-5 py-4 font-medium">{feature.label}</th>
+						{plans.map((plan) => {
+							const value = plan.comparison[feature.key];
+							return <td class="px-5 py-4 text-black/65 dark:text-white/65">{typeof value === 'boolean' ? (value ? 'Sí' : 'No') : value}</td>;
+						})}
+					</tr>
+				))}
+			</tbody>
+		</table>
+	</div>
+</section>

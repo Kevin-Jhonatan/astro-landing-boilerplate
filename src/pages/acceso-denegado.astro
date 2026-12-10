@@ -1,0 +1,16 @@
+---
+import StatusPage from '../components/status/StatusPage.astro';
+import LandingLayout from '../layouts/LandingLayout.astro';
+---
+
+<LandingLayout title="Acceso denegado | My App" description="No tienes acceso a este contenido." noindex>
+	<StatusPage
+		code="403"
+		title="No tienes acceso a esta página."
+		description="Tu cuenta no tiene permisos para ver este contenido. Si crees que es un error, ponte en contacto con soporte."
+		primaryLabel="Volver al inicio"
+		primaryHref="/"
+		secondaryLabel="Contactar soporte"
+		secondaryHref="/#politicas"
+	/>
+</LandingLayout>

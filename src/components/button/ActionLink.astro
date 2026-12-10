@@ -1,0 +1,49 @@
+---
+type Variant = 'primary' | 'inverse';
+
+interface Props {
+	href: string;
+	label: string;
+	variant?: Variant;
+	compact?: boolean;
+	newTab?: boolean;
+	class?: string;
+}
+
+const {
+	href,
+	label,
+	variant = 'primary',
+	compact = false,
+	newTab = false,
+	class: className = '',
+} = Astro.props;
+
+const variantClasses: Record<Variant, string> = {
+	primary: 'bg-black text-white hover:bg-black/75 dark:bg-white dark:text-black dark:hover:bg-white/80',
+	inverse: 'bg-white text-black hover:bg-white/80 dark:bg-black dark:text-white dark:hover:bg-black/80',
+};
+const focusClasses: Record<Variant, string> = {
+	primary: 'focus-visible:outline-black dark:focus-visible:outline-white',
+	inverse: 'focus-visible:outline-white dark:focus-visible:outline-black',
+};
+---
+
+<a
+	href={href}
+	target={newTab ? '_blank' : undefined}
+	rel={newTab ? 'noopener noreferrer' : undefined}
+	aria-label={newTab ? `${label} (se abre en una pestaña nueva)` : undefined}
+	class:list={[
+		'group inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4',
+		compact ? 'min-h-10 px-4' : 'min-h-11 px-5',
+		variantClasses[variant],
+		focusClasses[variant],
+		className,
+	]}
+>
+	{label}
+	<svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+		<path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+	</svg>
+</a>

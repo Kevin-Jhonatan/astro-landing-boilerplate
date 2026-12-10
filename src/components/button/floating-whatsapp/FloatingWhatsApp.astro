@@ -1,0 +1,25 @@
+---
+import './FloatingWhatsApp.css';
+import SocialIcon from '../../social/SocialIcon.astro';
+import { whatsappHref as defaultHref } from '../../../data/site-contact';
+
+interface Props {
+	href?: string;
+	label?: string;
+	class?: string;
+}
+
+const { href = defaultHref, label = '¿Necesitas ayuda?', class: className = '' } = Astro.props;
+---
+
+<a
+	href={href}
+	target="_blank"
+	rel="noopener noreferrer"
+	class:list={['scroll-reveal-whatsapp fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(0,0,0,0.22)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366] motion-reduce:transition-none', className]}
+	aria-label={`${label} por WhatsApp; abre en una pestaña nueva`}
+	title={label}
+>
+	<SocialIcon platform="whatsapp" class="h-7 w-7" />
+	<span class="sr-only">WhatsApp</span>
+</a>

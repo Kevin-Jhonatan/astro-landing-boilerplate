@@ -1,0 +1,64 @@
+---
+import { supportEmail as defaultSupportEmail } from '../../data/site-contact';
+import SocialIcon from '../social/SocialIcon.astro';
+
+interface Policy {
+	title: string;
+	description: string;
+}
+
+interface Props {
+	id?: string;
+	eyebrow?: string;
+	title?: string;
+	policies?: Policy[];
+	supportEmail?: string;
+	supportHours?: string;
+	class?: string;
+}
+
+const {
+	id = 'politicas',
+	eyebrow = 'Condiciones y contacto',
+	title = 'Información clara para elegir con confianza.',
+	policies = [
+		{ title: 'Facturación', description: 'Elige entre pago mensual o anual. Verás el importe correspondiente antes de confirmar.' },
+		{ title: 'Renovación', description: 'Las suscripciones se renuevan al final del periodo seleccionado.' },
+		{ title: 'Cancelación', description: 'Puedes cancelar la renovación cuando quieras. El acceso continúa hasta el cierre del periodo pagado.' },
+	],
+	supportEmail = defaultSupportEmail,
+	supportHours = 'Lunes a viernes, de 9:00 a 18:00',
+	class: className = '',
+} = Astro.props;
+---
+
+<section id={id} class:list={['mx-auto max-w-[1200px] scroll-mt-32 px-4 py-16 sm:py-20', className]}>
+	<div class="grid gap-10 border-t border-black/10 pt-10 dark:border-white/10 lg:grid-cols-[0.8fr_1.2fr]">
+		<div>
+			<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">{eyebrow}</p>
+			<h2 class="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">{title}</h2>
+		</div>
+		<div>
+			<dl class="divide-y divide-black/10 dark:divide-white/10">
+				{policies.map((policy) => (
+					<div class="py-4 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-6">
+						<dt class="font-semibold">{policy.title}</dt>
+						<dd class="mt-2 text-sm leading-6 text-black/60 dark:text-white/60 sm:mt-0">{policy.description}</dd>
+					</div>
+				))}
+			</dl>
+			<div class="mt-6 rounded-2xl border border-black/10 bg-black/[0.02] p-5 dark:border-white/10 dark:bg-white/[0.03]">
+				<p class="font-semibold">¿Necesitas ayuda?</p>
+				<p class="mt-1 text-sm text-black/60 dark:text-white/60">Escríbenos y te ayudaremos a elegir el plan adecuado.</p>
+				<div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
+					<a class="inline-flex min-h-11 items-center gap-2 rounded-full bg-black px-4 text-sm font-medium text-white transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black dark:bg-white dark:text-black dark:hover:bg-white/80 dark:focus-visible:outline-white" href={`mailto:${supportEmail}`}>
+						<SocialIcon platform="email" class="h-4 w-4" />
+						Contactar por correo
+					</a>
+					<span class="text-sm text-black/60 dark:text-white/60">{supportEmail}</span>
+				</div>
+				<p class="mt-3 text-xs text-black/60 dark:text-white/65">Horario de atención: {supportHours}</p>
+			</div>
+		</div>
+	</div>
+</section>

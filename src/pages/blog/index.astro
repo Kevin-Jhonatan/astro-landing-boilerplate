@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import BlogListing from '../../components/blog/BlogListing.astro';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+	.sort((first, second) => second.data.publishedAt.getTime() - first.data.publishedAt.getTime());
+---
+
+<BlogLayout
+	title="Novedades y actualizaciones | My App"
+	description="Conoce los avances, mejoras y novedades de My App."
+>
+	<BlogListing posts={posts} />
+</BlogLayout>

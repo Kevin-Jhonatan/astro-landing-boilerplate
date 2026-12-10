@@ -1,0 +1,37 @@
+---
+import SocialLinks from '../social/SocialLinks.astro';
+import { socialLinks as defaultSocialLinks, type SocialLink } from '../../data/site-contact';
+
+interface Props {
+	brand?: string;
+	company?: string;
+	socialLinks?: SocialLink[];
+	class?: string;
+}
+
+const { brand = 'My App', company = 'Tu empresa', socialLinks, class: className = '' } = Astro.props;
+const year = new Date().getFullYear();
+const footerSocialLinks = (socialLinks ?? defaultSocialLinks).filter(({ platform }) => platform !== 'email');
+const homeHref = Astro.url.pathname === '/' ? '' : '/';
+---
+
+<footer class:list={['border-t border-black/10 dark:border-white/10', className]}>
+	<div class="mx-auto grid max-w-[1200px] grid-cols-[1fr_auto] items-center gap-x-4 gap-y-4 px-4 py-6 lg:grid-cols-[auto_minmax(0,1fr)_auto_auto] lg:gap-x-6">
+		<a href="/" class="row-start-1 shrink-0 whitespace-nowrap text-xl font-semibold tracking-[-0.04em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current lg:col-start-1" aria-label={`${brand} inicio`}>{brand}</a>
+		<p class="col-start-2 row-start-1 whitespace-nowrap justify-self-end text-xs text-black/60 dark:text-white/65 lg:col-start-4">© {year} {brand} · {company}</p>
+		<nav class="hidden col-span-2 row-start-2 border-t border-black/10 pt-4 dark:border-white/10 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:block lg:border-0 lg:pt-0" aria-label="Navegación del pie de página">
+			<ul class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm text-black/65 dark:text-white/65 sm:grid-cols-3 lg:flex lg:flex-wrap lg:justify-center lg:gap-x-4">
+				<li><a class="transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current dark:hover:text-white" href={`${homeHref}#producto`}>Qué incluye</a></li>
+				<li><a class="transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current dark:hover:text-white" href={`${homeHref}#planes`}>Planes</a></li>
+				<li><a class="transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current dark:hover:text-white" href={`${homeHref}#comparacion`}>Comparar</a></li>
+				<li><a class="transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current dark:hover:text-white" href={`${homeHref}#preguntas`}>Preguntas frecuentes</a></li>
+				<li><a class="transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current dark:hover:text-white" href={`${homeHref}#politicas`}>Condiciones</a></li>
+				<li><a class="transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current dark:hover:text-white" href={`${homeHref}#contacto`}>Contacto</a></li>
+				<li><a class="transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current dark:hover:text-white" href="/blog/">Novedades</a></li>
+			</ul>
+		</nav>
+		<div class="col-span-2 row-start-2 flex items-center justify-center pt-4 lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:justify-self-end lg:pt-0">
+			<SocialLinks links={footerSocialLinks} class="gap-1" />
+		</div>
+	</div>
+</footer>

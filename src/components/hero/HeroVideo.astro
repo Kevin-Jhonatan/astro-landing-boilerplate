@@ -1,0 +1,156 @@
+---
+import ActionLink from '../button/ActionLink.astro';
+
+interface Action {
+	label: string;
+	href: string;
+}
+
+interface Props {
+	videoSrc?: string;
+	videoPoster?: string;
+	imageSrc?: string;
+	imageAlt?: string;
+	muted?: boolean;
+	eyebrow?: string;
+	title?: string;
+	highlight?: string;
+	description?: string;
+	primaryAction?: Action;
+	secondaryAction?: Action;
+	trustPoints?: string[];
+	fullScreen?: boolean;
+	class?: string;
+}
+
+const {
+	videoSrc,
+	videoPoster,
+	imageSrc,
+	imageAlt = '',
+	muted = true,
+	eyebrow = 'MY BUS · MEMBRESÍA DIGITAL',
+	title = 'Todo lo que impulsa tus ideas.',
+	highlight = 'En un solo lugar.',
+	description = 'Descubre recursos, herramientas y beneficios para llevar tus proyectos al siguiente nivel.',
+	primaryAction = { label: 'Explorar suscripciones', href: '#planes' },
+	secondaryAction = { label: 'Conocer el producto', href: '#demo' },
+	trustPoints = ['Acceso inmediato', 'Cancela cuando quieras', 'Beneficios exclusivos'],
+	fullScreen = true,
+	class: className = '',
+} = Astro.props;
+
+const reducedMotionCheck = videoSrc
+	? "if (muted && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { $refs.video.play().catch(() => { playbackError = true; }) }"
+	: undefined;
+---
+
+<section
+	class:list={[
+		'relative isolate grid w-full min-w-0 grid-cols-1 place-items-center overflow-hidden bg-neutral-950 px-4 py-24 text-white sm:py-28',
+		fullScreen ? '-mt-24 min-h-screen sm:-mt-28' : 'min-h-[calc(100svh-6rem)] sm:min-h-[calc(100svh-7rem)]',
+		className,
+	]}
+	x-data={videoSrc ? `{ playing: false, playbackError: false, muted: ${muted} }` : undefined}
+	x-init={reducedMotionCheck}
+>
+	{videoSrc ? (
+		<video
+			class="absolute inset-0 h-full w-full object-cover"
+			src={videoSrc}
+			poster={videoPoster}
+			muted={muted}
+			loop
+			playsinline
+			preload="metadata"
+			aria-hidden="true"
+			x-ref="video"
+			x-bind:muted="muted"
+			x-on:play="playing = true; playbackError = false"
+			x-on:pause="playing = false"
+			x-on:error="playbackError = true"
+		>
+			Tu navegador no puede reproducir este video.
+		</video>
+	) : imageSrc || videoPoster ? (
+		<img class="absolute inset-0 h-full w-full object-cover" src={imageSrc ?? videoPoster} alt={imageAlt} />
+	) : (
+		<div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+			<div class="absolute inset-0 bg-gradient-to-br from-emerald-950 via-neutral-950 to-orange-950"></div>
+			<div class="absolute -left-[10%] top-[10%] h-[70vw] w-[70vw] rounded-full border border-white/10"></div>
+			<div class="absolute -right-[12%] bottom-[-35%] h-[60vw] w-[60vw] rounded-full border border-white/10"></div>
+			<div class="absolute right-[15%] top-[20%] h-2 w-2 rounded-full bg-emerald-300"></div>
+			<div class="absolute bottom-[20%] left-[12%] h-1.5 w-1.5 rounded-full bg-orange-300"></div>
+		</div>
+	)}
+
+	<div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/20" aria-hidden="true"></div>
+	<div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" aria-hidden="true"></div>
+
+	<div class="relative z-10 mx-auto w-full min-w-0 max-w-[1200px] py-4 sm:py-8">
+		<div class="min-w-0 max-w-3xl">
+			<p class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-black/20 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80 backdrop-blur-md">
+				<span class="h-1.5 w-1.5 rounded-full bg-emerald-300" aria-hidden="true"></span>
+				{eyebrow}
+			</p>
+			<h1 class="text-5xl font-semibold leading-[0.98] tracking-[-0.065em] sm:text-6xl lg:text-[clamp(3.25rem,6vw,6rem)]">
+				{title}
+				<span class="mt-2 block text-white/70">{highlight}</span>
+			</h1>
+			<p class="mt-7 max-w-xl text-base leading-7 text-white/75 sm:text-lg sm:leading-8">{description}</p>
+			<div class="mt-9 flex flex-wrap items-center gap-3">
+				<ActionLink href={primaryAction.href} label={primaryAction.label} variant="inverse" />
+				<a
+					href={secondaryAction.href}
+					class="inline-flex min-h-11 items-center rounded-full border border-white/30 bg-white/5 px-5 text-sm font-medium text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+				>
+					{secondaryAction.label}
+				</a>
+			</div>
+			<ul class="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-white/65 sm:gap-x-7">
+				{trustPoints.map((point) => (
+					<li class="inline-flex items-center gap-2">
+						<span class="h-1 w-1 rounded-full bg-emerald-300" aria-hidden="true"></span>
+						{point}
+					</li>
+				))}
+			</ul>
+		</div>
+	</div>
+
+	{videoSrc && (
+		<div class="absolute bottom-5 right-4 z-20 flex max-w-[calc(100%-2rem)] flex-col items-end gap-2 sm:bottom-7 sm:right-7">
+			<button
+				type="button"
+				class="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-md transition-colors hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+				x-on:click="if (playing) { $refs.video.pause() } else { $refs.video.play().catch(() => { playbackError = true }) }"
+				x-bind:aria-pressed="playing"
+				x-bind:aria-label="playing ? 'Pausar video de fondo' : 'Reproducir video de fondo'"
+			>
+				<svg x-cloak x-show="playing" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+					<path d="M6 4h3v12H6zM11 4h3v12h-3z" />
+				</svg>
+				<svg x-show="!playing" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+					<path d="M6 4.5a1 1 0 0 1 1.5-.86l8 4.62a2 2 0 0 1 0 3.46l-8 4.62A1 1 0 0 1 6 15.48z" />
+				</svg>
+			</button>
+			<button
+				type="button"
+				class="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-md transition-colors hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+				x-on:click="muted = !muted; $refs.video.muted = muted"
+				x-bind:aria-pressed="!muted"
+				x-bind:aria-label="muted ? 'Activar sonido del video' : 'Silenciar video'"
+			>
+				<svg x-cloak x-show="muted" class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M3 8v4h3l4 3V5L6 8H3Zm10-1 4 6m0-6-4 6" />
+				</svg>
+				<svg x-show="!muted" class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M3 8v4h3l4 3V5L6 8H3Zm10-1a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10" />
+				</svg>
+			</button>
+			<p x-cloak x-show="playbackError" role="status" class="rounded-full bg-black/70 px-3 py-2 text-xs text-white">
+				No se pudo reproducir el video. Intenta de nuevo.
+			</p>
+		</div>
+	)}
+</section>

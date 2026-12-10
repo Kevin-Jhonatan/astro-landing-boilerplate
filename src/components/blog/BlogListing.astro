@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BlogCard from './BlogCard.astro';
+
+interface Props {
+	posts: CollectionEntry<'blog'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+<section class="mx-auto max-w-[1200px] px-4 pb-20 pt-10 sm:pb-28 sm:pt-14">
+	<div class="max-w-3xl">
+		<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">Avances del producto</p>
+		<h1 class="mt-4 text-4xl font-semibold tracking-[-0.06em] sm:text-6xl">Novedades de My App.</h1>
+		<p class="mt-5 max-w-2xl text-base leading-7 text-black/60 dark:text-white/60 sm:text-lg">
+			Mejoras, nuevas funciones y noticias sobre la evolución de nuestra membresía.
+		</p>
+	</div>
+
+	{posts.length > 0 ? (
+		<div class="mt-12 grid gap-4 md:grid-cols-2">
+			{posts.map((post) => (
+				<BlogCard
+					slug={post.id}
+					title={post.data.title}
+					description={post.data.description}
+					category={post.data.category}
+					publishedAt={post.data.publishedAt}
+				/>
+			))}
+		</div>
+	) : (
+		<p class="mt-12 rounded-3xl border border-black/10 p-4 text-black/60 dark:border-white/10 dark:text-white/60">
+			Aún no hay novedades publicadas. Vuelve pronto para conocer las actualizaciones.
+		</p>
+	)}
+</section>
