@@ -1,0 +1,28 @@
+@keyframes reveal-whatsapp-on-scroll {
+	from {
+		opacity: 0;
+		pointer-events: none;
+		transform: translateY(0.5rem);
+		visibility: hidden;
+	}
+
+	to {
+		opacity: 1;
+		pointer-events: auto;
+		transform: translateY(0);
+		visibility: visible;
+	}
+}
+
+.scroll-reveal-whatsapp {
+	opacity: 1;
+	visibility: visible;
+}
+
+@supports (animation-timeline: scroll(root block)) and (animation-range: 120px 160px) {
+	.scroll-reveal-whatsapp {
+		animation: reveal-whatsapp-on-scroll 1s linear both;
+		animation-range: 120px 160px;
+		animation-timeline: scroll(root block);
+	}
+}

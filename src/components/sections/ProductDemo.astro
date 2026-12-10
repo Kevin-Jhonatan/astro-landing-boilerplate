@@ -1,0 +1,158 @@
+---
+import ActionLink from '../button/ActionLink.astro';
+
+interface Props {
+	id?: string;
+	eyebrow?: string;
+	title?: string;
+	description?: string;
+	videoSrc?: string;
+	videoPoster?: string;
+	class?: string;
+}
+
+const {
+	id = 'demo',
+	eyebrow = 'MY APP · PRODUCTO DIGITAL',
+	title = 'Todo lo que impulsa tus ideas, en un solo lugar.',
+	description = 'Descubre plantillas, guías y herramientas prácticas para llevar tus proyectos desde la primera idea hasta el siguiente nivel.',
+	videoSrc,
+	videoPoster,
+	class: className = '',
+} = Astro.props;
+---
+
+<section id={id} class:list={['mx-auto grid max-w-[1200px] scroll-mt-32 items-center gap-10 px-4 py-16 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16', className]}>
+	<div class="max-w-xl">
+		<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">{eyebrow}</p>
+		<h2 class="mt-4 text-4xl font-semibold tracking-[-0.06em] sm:text-6xl">{title}</h2>
+		<p class="mt-5 text-base leading-7 text-black/60 dark:text-white/60">{description}</p>
+		<ul class="mt-6 grid gap-3 text-sm text-black/70 dark:text-white/70">
+			<li class="flex items-center gap-3"><span class="grid h-5 w-5 place-items-center rounded-full bg-black text-[10px] text-white dark:bg-white dark:text-black" aria-hidden="true">✓</span>Plantillas listas para personalizar</li>
+			<li class="flex items-center gap-3"><span class="grid h-5 w-5 place-items-center rounded-full bg-black text-[10px] text-white dark:bg-white dark:text-black" aria-hidden="true">✓</span>Guías prácticas para cada etapa</li>
+			<li class="flex items-center gap-3"><span class="grid h-5 w-5 place-items-center rounded-full bg-black text-[10px] text-white dark:bg-white dark:text-black" aria-hidden="true">✓</span>Una biblioteca que crece contigo</li>
+		</ul>
+		<div class="mt-8 flex flex-wrap items-center gap-5">
+			<ActionLink href="#planes" label="Explorar planes" />
+			<a href="#como-funciona" class="text-sm font-medium underline decoration-black/30 underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current dark:decoration-white/30">Cómo funciona</a>
+		</div>
+	</div>
+
+	<div class="relative">
+		<div class="pointer-events-none absolute -inset-4 -z-10 rounded-[2.5rem] border border-black/10 dark:border-white/10"></div>
+		{videoSrc ? (
+			<video
+				class="aspect-video w-full rounded-3xl border border-black/10 bg-black object-cover shadow-[0_30px_90px_rgba(0,0,0,0.16)] dark:border-white/10"
+				src={videoSrc}
+				poster={videoPoster}
+				controls
+				playsinline
+				preload="metadata"
+				aria-label="Demostración en video de My App"
+			>
+				Tu navegador no puede reproducir este video.
+			</video>
+		) : (
+			<div class="overflow-hidden rounded-3xl border border-black/10 bg-[#111114] text-white shadow-[0_30px_90px_rgba(0,0,0,0.2)] dark:border-white/15" x-data="{ activeView: 'library' }">
+				<div class="flex items-center justify-between border-b border-white/10 px-4 py-4 sm:px-6">
+					<div class="flex items-center gap-3">
+						<span class="grid h-9 w-9 place-items-center rounded-xl border border-white/15 text-[10px] font-bold tracking-[-0.08em]" aria-hidden="true">MA</span>
+						<div>
+							<p class="text-sm font-semibold">My App</p>
+							<p class="text-[10px] text-white/70">Tu espacio creativo</p>
+						</div>
+					</div>
+					<div class="flex items-center gap-2">
+						<span class="hidden text-xs text-white/70 sm:inline">Plan Plus</span>
+						<span class="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-xs font-medium" aria-label="Perfil de Alex">A</span>
+					</div>
+				</div>
+
+				<nav class="flex gap-1 overflow-x-auto border-b border-white/10 px-3 py-2 sm:px-5" aria-label="Vistas de la demostración">
+					<button type="button" class="whitespace-nowrap rounded-lg px-3 py-2 text-xs font-medium transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" x-on:click="activeView = 'library'" x-bind:aria-pressed="activeView === 'library'" aria-controls="demo-panel" x-bind:class="activeView === 'library' ? 'bg-white/10 text-white' : 'text-white/55'">Biblioteca</button>
+					<button type="button" class="whitespace-nowrap rounded-lg px-3 py-2 text-xs font-medium transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" x-on:click="activeView = 'discover'" x-bind:aria-pressed="activeView === 'discover'" aria-controls="demo-panel" x-bind:class="activeView === 'discover' ? 'bg-white/10 text-white' : 'text-white/55'">Descubrir</button>
+					<button type="button" class="whitespace-nowrap rounded-lg px-3 py-2 text-xs font-medium transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" x-on:click="activeView = 'membership'" x-bind:aria-pressed="activeView === 'membership'" aria-controls="demo-panel" x-bind:class="activeView === 'membership' ? 'bg-white/10 text-white' : 'text-white/55'">Mi membresía</button>
+				</nav>
+
+				<div id="demo-panel" class="min-h-[350px] p-4 sm:min-h-[390px] sm:p-6" role="region" aria-label="Vista previa del producto" aria-live="polite">
+					<section x-cloak x-show="activeView === 'library'" aria-label="Vista de biblioteca">
+						<div class="flex items-end justify-between gap-3">
+							<div>
+								<p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70">Tu biblioteca</p>
+								<h3 class="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">Hola, Alex.</h3>
+							</div>
+							<span class="rounded-full border border-white/10 px-3 py-1.5 text-[10px] text-white/60">12 recursos</span>
+						</div>
+						<div class="mt-5 grid grid-cols-2 gap-3">
+							<article class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+								<div class="relative aspect-[1.55] overflow-hidden bg-gradient-to-br from-violet-300 via-fuchsia-200 to-orange-100 p-3 text-black">
+									<span class="text-[9px] font-semibold uppercase tracking-[0.14em]">Identidad visual</span>
+									<span class="absolute bottom-3 left-3 text-lg font-semibold leading-none tracking-tight">BRAND<br />STARTER</span>
+									<span class="absolute right-4 top-8 h-12 w-12 rounded-full border border-black/40 transition-transform duration-300 group-hover:scale-110"></span>
+								</div>
+								<div class="p-3">
+									<p class="text-[9px] uppercase tracking-[0.14em] text-white/70">Plantilla · 8 páginas</p>
+									<h4 class="mt-1 text-xs font-semibold">Kit de identidad</h4>
+								</div>
+							</article>
+							<article class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+								<div class="relative aspect-[1.55] overflow-hidden bg-gradient-to-br from-lime-200 via-emerald-100 to-cyan-100 p-3 text-black">
+									<span class="text-[9px] font-semibold uppercase tracking-[0.14em]">Organización</span>
+									<div class="absolute inset-x-3 bottom-3 grid grid-cols-3 gap-1.5">
+										<span class="h-12 rounded-lg border border-black/15 bg-white/40"></span>
+										<span class="mt-3 h-9 rounded-lg border border-black/15 bg-white/60"></span>
+										<span class="h-12 rounded-lg border border-black/15 bg-white/40"></span>
+									</div>
+								</div>
+								<div class="p-3">
+									<p class="text-[9px] uppercase tracking-[0.14em] text-white/70">Herramienta · Editable</p>
+									<h4 class="mt-1 text-xs font-semibold">Planner de proyectos</h4>
+								</div>
+							</article>
+						</div>
+						<p class="mt-5 text-center text-[10px] text-white/70">Una muestra del catálogo de My App</p>
+					</section>
+
+					<section x-cloak x-show="activeView === 'discover'" aria-label="Vista para descubrir recursos">
+						<p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70">Descubre algo nuevo</p>
+						<h3 class="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">Colecciones para tu siguiente etapa.</h3>
+						<div class="mt-5 grid gap-3 sm:grid-cols-2">
+							<article class="rounded-2xl bg-gradient-to-br from-sky-200 to-indigo-300 p-4 text-black sm:min-h-40">
+								<p class="text-[9px] font-semibold uppercase tracking-[0.14em]">Colección destacada</p>
+								<h4 class="mt-10 text-lg font-semibold">Contenido que conecta</h4>
+								<p class="mt-1 text-xs text-black/65">Ideas y recursos para tus canales digitales.</p>
+							</article>
+							<article class="rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:min-h-40">
+								<p class="text-[9px] font-semibold uppercase tracking-[0.14em] text-white/70">Para comenzar</p>
+								<h4 class="mt-10 text-lg font-semibold">Organiza tu semana</h4>
+								<p class="mt-1 text-xs text-white/70">Planificadores y guías prácticas.</p>
+							</article>
+						</div>
+						<p class="mt-5 text-center text-[10px] text-white/70">Explora por tema, formato o necesidad</p>
+					</section>
+
+					<section x-cloak x-show="activeView === 'membership'" aria-label="Vista de membresía">
+						<p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70">Tu membresía</p>
+						<h3 class="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">Todo listo para seguir creando.</h3>
+						<div class="mt-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+							<div class="flex items-center justify-between gap-4">
+								<div>
+									<p class="text-xs text-white/70">Plan actual</p>
+									<p class="mt-1 text-2xl font-semibold">Plus</p>
+								</div>
+								<span class="rounded-full bg-white px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-black">Activo</span>
+							</div>
+							<div class="mt-5 grid gap-3 border-t border-white/10 pt-5 text-xs text-white/65 sm:grid-cols-2">
+								<p>✓ Catálogo completo</p>
+								<p>✓ Nuevos lanzamientos</p>
+								<p>✓ Soporte prioritario</p>
+								<p>✓ Recursos guardados</p>
+							</div>
+						</div>
+						<p class="mt-5 text-center text-[10px] text-white/70">Gestiona tu plan y encuentra lo que necesitas</p>
+					</section>
+				</div>
+			</div>
+		)}
+	</div>
+</section>

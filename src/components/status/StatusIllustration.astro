@@ -1,0 +1,36 @@
+---
+interface Props {
+	code: string;
+}
+
+const { code } = Astro.props;
+const isNotFound = code === '404';
+const firstLabel = isNotFound ? '01 / RUTA' : '01 / ACCESO';
+const secondLabel = isNotFound ? '02 / INICIO' : '02 / PERMISOS';
+---
+
+<div class="relative mx-auto aspect-square w-full max-w-[440px]" role="img" aria-label={`Ilustración abstracta para el error ${code}`}>
+	<div class="absolute inset-[8%] rounded-full border border-black/10 dark:border-white/10"></div>
+	<div class="absolute inset-[17%] rounded-full border border-dashed border-black/15 dark:border-white/15"></div>
+	<div class="absolute inset-[27%] rounded-full border border-black/10 dark:border-white/10"></div>
+	<div class="absolute inset-[10%] rotate-[-28deg] rounded-[42%] border border-black/15 dark:border-white/15"></div>
+	<div class="absolute inset-[10%] rotate-[28deg] rounded-[42%] border border-black/15 dark:border-white/15"></div>
+	<div class="absolute left-1/2 top-1/2 grid h-[38%] w-[38%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[28%] border border-black/10 bg-white/80 shadow-[0_24px_70px_rgba(0,0,0,0.12)] backdrop-blur-xl dark:border-white/15 dark:bg-[#111]/80 dark:shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
+		{isNotFound ? (
+			<svg class="h-[42%] w-[42%]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+				<circle cx="21" cy="21" r="13" />
+				<path stroke-linecap="round" d="m31 31 10 10M17 18a4 4 0 1 1 6.7 3c-1.3 1.2-2.7 2-2.7 4" />
+				<path stroke-linecap="round" d="M21 31h.1" />
+			</svg>
+		) : (
+			<svg class="h-[42%] w-[42%]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+				<rect x="8" y="21" width="32" height="22" rx="4" />
+				<path stroke-linecap="round" stroke-linejoin="round" d="M15 21v-7a9 9 0 0 1 18 0v7m-9 9v5" />
+			</svg>
+		)}
+	</div>
+	<div class="absolute left-[8%] top-[28%] rounded-full border border-black/10 bg-white/90 px-3 py-2 text-[10px] font-medium uppercase tracking-[0.16em] shadow-lg dark:border-white/15 dark:bg-[#111]/90">{firstLabel}</div>
+	<div class="absolute bottom-[19%] right-[2%] rounded-full border border-black/10 bg-white/90 px-3 py-2 text-[10px] font-medium uppercase tracking-[0.16em] shadow-lg dark:border-white/15 dark:bg-[#111]/90">{secondLabel}</div>
+	<span class="absolute right-[20%] top-[14%] h-2 w-2 rounded-full bg-black dark:bg-white"></span>
+	<span class="absolute bottom-[24%] left-[15%] h-1.5 w-1.5 rounded-full bg-black/50 dark:bg-white/50"></span>
+</div>

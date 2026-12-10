@@ -1,0 +1,50 @@
+---
+interface Feature {
+	number: string;
+	label: string;
+	title: string;
+	description: string;
+}
+
+interface Props {
+	id?: string;
+	eyebrow?: string;
+	title?: string;
+	description?: string;
+	items?: Feature[];
+	class?: string;
+}
+
+const {
+	id = 'producto',
+	eyebrow = 'Todo en un solo lugar',
+	title = 'Tu biblioteca creativa, lista para cada proyecto.',
+	description = 'Plantillas editables, guías accionables y herramientas de planificación reunidas en una sola membresía.',
+	items = [
+		{ number: '01', label: 'Plantillas', title: 'Empieza con una buena base', description: 'Personaliza kits de marca, calendarios de contenido y planificadores para tus proyectos.' },
+		{ number: '02', label: 'Guías prácticas', title: 'Avanza paso a paso', description: 'Consulta procesos claros para organizar, diseñar y lanzar tus ideas.' },
+		{ number: '03', label: 'Nuevos recursos', title: 'Mantén tus ideas en movimiento', description: 'Descubre nuevas herramientas y materiales incluidos según el plan que elijas.' },
+	],
+	class: className = '',
+} = Astro.props;
+---
+
+<section id={id} class:list={['mx-auto max-w-[1200px] scroll-mt-32 px-4 py-16 sm:py-20', className]}>
+	<div class="max-w-2xl">
+		<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">{eyebrow}</p>
+		<h2 class="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-5xl">{title}</h2>
+		<p class="mt-4 text-base leading-7 text-black/60 dark:text-white/60">{description}</p>
+	</div>
+	<div class="mt-10 grid gap-4 md:grid-cols-3">
+		{items.map((item) => (
+			<article class="rounded-3xl border border-black/10 p-6 dark:border-white/10 sm:p-8">
+				<div class="flex items-center justify-between border-b border-black/10 pb-5 dark:border-white/10">
+					<span class="text-xs font-semibold uppercase tracking-[0.16em] text-black/55 dark:text-white/55">{item.label}</span>
+					<span class="text-sm tabular-nums text-black/60 dark:text-white/65">{item.number}</span>
+				</div>
+				<h3 class="mt-6 text-xl font-semibold tracking-tight">{item.title}</h3>
+				<p class="mt-3 text-sm leading-6 text-black/60 dark:text-white/60">{item.description}</p>
+			</article>
+		))}
+	</div>
+</section>

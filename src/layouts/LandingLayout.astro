@@ -1,0 +1,73 @@
+---
+import Header from '../components/navigation/Header.astro';
+import Footer from '../components/footer/Footer.astro';
+import FloatingWhatsApp from '../components/button/floating-whatsapp/FloatingWhatsApp.astro';
+import { whatsappHref as defaultWhatsappHref } from '../data/site-contact';
+import Layout from './Layout.astro';
+
+interface NavItem {
+	label: string;
+	href: string;
+	items?: { label: string; href: string }[];
+}
+
+interface Props {
+	title?: string;
+	description?: string;
+	brand?: string;
+	company?: string;
+	whatsappHref?: string;
+	supportHref?: string;
+	navigation?: NavItem[];
+	siteName?: string;
+	socialImage?: string;
+	socialImageAlt?: string;
+	ogType?: 'website' | 'article';
+	publishedTime?: Date | string;
+	articleSection?: string;
+	articleTags?: string[];
+	preloadImage?: string;
+	noindex?: boolean;
+}
+
+const {
+	title,
+	description,
+	brand = 'My App',
+	company = 'Tu empresa',
+	whatsappHref = defaultWhatsappHref,
+	supportHref,
+	navigation,
+	siteName,
+	socialImage,
+	socialImageAlt,
+	ogType,
+	publishedTime,
+	articleSection,
+	articleTags,
+	preloadImage,
+	noindex,
+} = Astro.props;
+---
+
+<Layout
+	title={title}
+	description={description}
+	siteName={siteName ?? brand}
+	socialImage={socialImage}
+	socialImageAlt={socialImageAlt}
+	ogType={ogType}
+	publishedTime={publishedTime}
+	articleSection={articleSection}
+	articleTags={articleTags}
+	preloadImage={preloadImage}
+	noindex={noindex}
+>
+	<a href="#main-content" class="sr-only z-50 rounded-full bg-black px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 dark:bg-white dark:text-black">Saltar al contenido</a>
+	<Header brand={brand} supportHref={supportHref} navigation={navigation} />
+	<main id="main-content" class="flex min-w-0 flex-1 flex-col pt-24 sm:pt-28">
+		<slot />
+	</main>
+	<Footer brand={brand} company={company} />
+	<FloatingWhatsApp href={whatsappHref} />
+</Layout>

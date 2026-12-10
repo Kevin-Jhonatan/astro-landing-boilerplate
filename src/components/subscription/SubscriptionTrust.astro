@@ -1,0 +1,43 @@
+---
+interface Item {
+	title: string;
+	description: string;
+}
+
+interface Props {
+	id?: string;
+	eyebrow?: string;
+	title?: string;
+	items?: Item[];
+	class?: string;
+}
+
+const {
+	id = 'claridad',
+	eyebrow = 'Antes de elegir',
+	title = 'Decide con toda la información.',
+	items = [
+		{ title: 'Precios visibles', description: 'Consulta el importe de cada modalidad antes de continuar.' },
+		{ title: 'Empieza gratis', description: 'Explora el plan gratuito y conoce la experiencia a tu ritmo.' },
+		{ title: 'Compara lo incluido', description: 'Revisa las diferencias entre niveles y elige según tus necesidades.' },
+	],
+	class: className = '',
+} = Astro.props;
+---
+
+<section id={id} class:list={['mx-auto max-w-[1200px] scroll-mt-32 px-4 py-16 sm:py-20', className]}>
+	<div class="rounded-3xl border border-black/10 p-6 dark:border-white/10 sm:p-10">
+		<div class="max-w-2xl">
+			<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">{eyebrow}</p>
+			<h2 class="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">{title}</h2>
+		</div>
+		<div class="mt-8 grid gap-6 sm:grid-cols-3">
+			{items.map((item) => (
+				<div>
+					<h3 class="font-semibold">{item.title}</h3>
+					<p class="mt-2 text-sm leading-6 text-black/60 dark:text-white/60">{item.description}</p>
+				</div>
+			))}
+		</div>
+	</div>
+</section>

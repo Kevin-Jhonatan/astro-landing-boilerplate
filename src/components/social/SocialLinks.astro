@@ -1,0 +1,27 @@
+---
+import SocialIcon from './SocialIcon.astro';
+import { socialLinks, type SocialLink } from '../../data/site-contact';
+
+interface Props {
+	links?: SocialLink[];
+	class?: string;
+}
+
+const { links = socialLinks, class: className = '' } = Astro.props;
+---
+
+<ul class:list={['flex items-center gap-2', className]} aria-label="Redes sociales y contacto">
+	{links.map((link) => (
+		<li>
+			<a
+				href={link.href}
+				target={link.platform === 'email' ? undefined : '_blank'}
+				rel={link.platform === 'email' ? undefined : 'noopener noreferrer'}
+				aria-label={link.platform === 'email' ? `Enviar correo a ${link.href.replace('mailto:', '')}` : `My App en ${link.label}; abre en una pestaña nueva`}
+				class="grid h-10 w-10 place-items-center rounded-full border border-black/10 text-black/65 transition-colors hover:border-black/30 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current dark:border-white/10 dark:text-white/65 dark:hover:border-white/30 dark:hover:text-white"
+			>
+				<SocialIcon platform={link.platform} />
+			</a>
+		</li>
+	))}
+</ul>

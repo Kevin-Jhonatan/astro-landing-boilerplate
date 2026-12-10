@@ -1,0 +1,46 @@
+---
+interface Result {
+	metric: string;
+	title: string;
+	description: string;
+}
+
+interface Props {
+	id?: string;
+	eyebrow?: string;
+	title?: string;
+	description?: string;
+	items?: Result[];
+	class?: string;
+}
+
+const {
+	id = 'resultados',
+	eyebrow = 'Ejemplo de resultados',
+	title = 'Haz visible el impacto de tu producto.',
+	description = 'Estas cifras son ficticias y solo ilustran el diseño. Cámbialas por métricas verificables antes de publicar.',
+	items = [
+		{ metric: '32%', title: 'Mejora en un indicador', description: 'Dato ficticio. Indica qué cambió y durante qué periodo.' },
+		{ metric: '1,240', title: 'Clientes o equipos', description: 'Cantidad de ejemplo. Reemplázala con un dato real y su contexto.' },
+		{ metric: '8 h', title: 'Tiempo ahorrado', description: 'Dato ficticio. Explica cómo se obtuvo este resultado.' },
+	],
+	class: className = '',
+} = Astro.props;
+---
+
+<section id={id} class:list={['mx-auto max-w-[1200px] scroll-mt-32 px-4 py-16 sm:py-20', className]}>
+	<div class="max-w-2xl">
+		<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">{eyebrow}</p>
+		<h2 class="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-5xl">{title}</h2>
+		<p class="mt-4 text-base leading-7 text-black/60 dark:text-white/60">{description}</p>
+	</div>
+	<ul class="mt-10 grid gap-4 md:grid-cols-3">
+		{items.map((item) => (
+			<li class="rounded-3xl border border-black/10 p-4 dark:border-white/10">
+				<p class="text-4xl font-semibold tracking-[-0.06em] sm:text-5xl">{item.metric}</p>
+				<h3 class="mt-5 font-semibold">{item.title}</h3>
+				<p class="mt-2 text-sm leading-6 text-black/60 dark:text-white/60">{item.description}</p>
+			</li>
+		))}
+	</ul>
+</section>

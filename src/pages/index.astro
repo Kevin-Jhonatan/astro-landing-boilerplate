@@ -1,8 +1,57 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import LandingLayout from '../layouts/LandingLayout.astro';
+import HeroVideo from '../components/hero/HeroVideo.astro';
+import SubscriptionPlans from '../components/subscription/SubscriptionPlans.astro';
+import BenefitsSection from '../components/benefits/BenefitsSection.astro';
+import FAQSection from '../components/sections/FAQSection.astro';
+import CallToActionSection from '../components/sections/CallToActionSection.astro';
+import ProductFeatures from '../components/sections/ProductFeatures.astro';
+import HowItWorks from '../components/sections/HowItWorks.astro';
+import PlanComparison from '../components/subscription/PlanComparison.astro';
+import SubscriptionTrust from '../components/subscription/SubscriptionTrust.astro';
+import ProductDemo from '../components/sections/ProductDemo.astro';
+import UseCases from '../components/sections/UseCases.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import PoliciesContact from '../components/sections/PoliciesContact.astro';
+import ResultsSection from '../components/sections/ResultsSection.astro';
+import ProductUpdates from '../components/sections/ProductUpdates.astro';
+import { subscriptionPlans } from '../data/subscription-plans';
+import { productUpdates } from '../data/product-updates';
+
+const heroVideoPoster = '/videos/hero-demo-poster.jpg';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<LandingLayout
+	title="Membresías flexibles para crecer | My App"
+	description="Descubre planes de suscripción flexibles con recursos exclusivos, ventajas para tu equipo y control total de tu membresía en My App."
+	socialImage={heroVideoPoster}
+	socialImageAlt="Fotograma de demostración del lanzamiento y órbita del telescopio James Webb, NASA."
+	preloadImage={heroVideoPoster}
+>
+	<HeroVideo
+		videoSrc="/videos/hero-demo.webm"
+		videoPoster={heroVideoPoster}
+		eyebrow="Más posibilidades en una sola membresía"
+		title="Todo lo que necesitas."
+		highlight="En un solo plan."
+		description="Desbloquea recursos exclusivos, herramientas y beneficios pensados para acompañar cada etapa. Elige tu plan y cámbialo cuando lo necesites."
+		primaryAction={{ label: 'Explorar suscripciones', href: '#planes' }}
+		secondaryAction={{ label: 'Conocer beneficios', href: '#beneficios' }}
+		trustPoints={['Acceso inmediato', 'Cancela cuando quieras', 'Beneficios exclusivos']}
+	/>
+
+	<ProductDemo />
+	<ProductFeatures />
+	<HowItWorks />
+	<BenefitsSection />
+	<UseCases />
+	<Testimonials />
+	<ResultsSection />
+	<ProductUpdates items={productUpdates} />
+	<SubscriptionPlans plans={subscriptionPlans} />
+	<PlanComparison plans={subscriptionPlans} />
+	<SubscriptionTrust />
+	<FAQSection />
+	<PoliciesContact />
+	<CallToActionSection />
+</LandingLayout>

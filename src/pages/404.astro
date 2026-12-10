@@ -1,0 +1,16 @@
+---
+import StatusPage from '../components/status/StatusPage.astro';
+import LandingLayout from '../layouts/LandingLayout.astro';
+---
+
+<LandingLayout title="Página no encontrada | My App" description="No encontramos la página que buscas." noindex>
+	<StatusPage
+		code="404"
+		title="No encontramos esa página."
+		description="Es posible que la dirección haya cambiado o que ya no exista."
+		primaryLabel="Volver al inicio"
+		primaryHref="/"
+		secondaryLabel="Ver novedades"
+		secondaryHref="/blog/"
+	/>
+</LandingLayout>

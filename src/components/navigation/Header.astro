@@ -1,0 +1,127 @@
+---
+import DarkModeToggle from './DarkModeToggle.astro';
+import HeaderLoginLink from '../button/HeaderLoginLink.astro';
+import HeaderNavItem from './HeaderNavItem.astro';
+
+interface NavItem {
+	label: string;
+	href: string;
+	items?: { label: string; href: string }[];
+}
+
+interface Props {
+	brand?: string;
+	navigation?: NavItem[];
+	cartHref?: string;
+	supportHref?: string;
+	loginHref?: string;
+	class?: string;
+}
+
+const homePath = Astro.url.pathname === '/' ? '' : '/';
+const defaultNavigation: NavItem[] = [
+	{
+		label: 'Producto',
+		href: `${homePath}#producto`,
+		items: [
+			{ label: 'Qué incluye', href: `${homePath}#producto` },
+			{ label: 'Demo del producto', href: `${homePath}#demo` },
+			{ label: 'Cómo funciona', href: `${homePath}#como-funciona` },
+			{ label: 'Casos de uso', href: `${homePath}#para-quien` },
+			{ label: 'Novedades y roadmap', href: `${homePath}#actualizaciones` },
+		],
+	},
+	{ label: 'Planes', href: `${homePath}#planes` },
+	{ label: 'Comparar', href: `${homePath}#comparacion` },
+	{ label: 'Preguntas', href: `${homePath}#preguntas` },
+	{ label: 'Novedades', href: '/blog/' },
+];
+
+const {
+	brand = 'My App',
+	navigation = defaultNavigation,
+	cartHref,
+	supportHref = `${homePath}#politicas`,
+	loginHref = '/login',
+	class: className = '',
+} = Astro.props;
+
+const isActive = (href: string) => {
+	if (href === '/blog/' || href === '/blog') {
+		return Astro.url.pathname.startsWith('/blog');
+	}
+
+	return href === '/' && Astro.url.pathname === '/';
+};
+
+const resolveHref = (href: string) => (href.startsWith('#') && homePath ? `${homePath}${href}` : href);
+---
+
+<header
+	class:list={['fixed left-4 right-4 top-0 z-50 isolate pt-4 sm:pt-6', className]}
+	x-data="{ mobileOpen: false }"
+	x-on:keydown.escape.window="mobileOpen = false"
+>
+	<div class="mx-auto w-full min-w-0 max-w-[1200px]">
+		<div class="relative flex min-h-[76px] min-w-0 items-center justify-between gap-3 rounded-[26px] border border-black/10 bg-white/90 px-4 text-black shadow-[0_16px_50px_rgba(0,0,0,0.08)] backdrop-blur-2xl sm:gap-5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:rounded-full dark:border-white/10 dark:bg-[#141414]/90 dark:text-white dark:shadow-[0_16px_50px_rgba(0,0,0,0.3)]">
+			<a href="/" class="relative z-10 inline-flex min-w-0 flex-1 items-center gap-2.5 rounded-full text-[27px] font-semibold tracking-[-0.06em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black sm:text-[30px] lg:w-fit lg:flex-none dark:focus-visible:outline-white" aria-label={`${brand}, inicio`}>
+				<span class="grid h-8 w-8 place-items-center rounded-xl border border-current text-[10px] font-bold tracking-[-0.08em]" aria-hidden="true">MA</span>
+				<span class="min-w-0 truncate">{brand}</span>
+			</a>
+
+			<nav class="hidden items-center gap-7 lg:flex xl:gap-9" aria-label="Navegación principal">
+				{navigation.map((item) => (
+					<HeaderNavItem
+						label={item.label}
+						href={resolveHref(item.href)}
+						items={item.items?.map((subitem) => ({ ...subitem, href: resolveHref(subitem.href) }))}
+						variant="desktop"
+						isActive={isActive(item.href)}
+					/>
+				))}
+			</nav>
+
+			<div class="hidden items-center justify-self-end lg:flex">
+				{cartHref && (
+					<a href={cartHref} class="mr-6 inline-flex h-12 items-center text-black transition-colors duration-200 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black dark:text-white dark:focus-visible:outline-white" aria-label="Carrito de compras">
+						<svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.5L21 8H6" />
+							<circle cx="10" cy="20" r="1" fill="currentColor" stroke="none" />
+							<circle cx="18" cy="20" r="1" fill="currentColor" stroke="none" />
+						</svg>
+					</a>
+				)}
+				<div class="mr-5"><HeaderNavItem label="Contacto" href={resolveHref(supportHref)} /></div>
+				<div class="mr-3 grid h-10 w-10 place-items-center rounded-full text-black dark:text-white">
+					<DarkModeToggle />
+				</div>
+				<HeaderLoginLink href={loginHref} />
+			</div>
+
+			<button type="button" class="ml-auto grid h-11 w-11 shrink-0 place-items-center rounded-full border border-black/15 transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black lg:hidden dark:border-white/15 dark:hover:bg-white/10 dark:focus-visible:outline-white" x-on:click="mobileOpen = !mobileOpen" x-bind:aria-expanded="mobileOpen" aria-controls="mobile-navigation" x-bind:aria-label="mobileOpen ? 'Cerrar navegación' : 'Abrir navegación'">
+				<svg x-show="!mobileOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" /></svg>
+				<svg x-cloak x-show="mobileOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18" /></svg>
+			</button>
+		</div>
+
+		<nav id="mobile-navigation" class="mt-3 rounded-3xl border border-black/10 bg-white/95 p-3 text-black shadow-xl backdrop-blur-xl lg:hidden dark:border-white/10 dark:bg-[#141414]/95 dark:text-white" x-cloak x-show="mobileOpen" x-transition x-on:click="if ($event.target.closest('a')) mobileOpen = false" aria-label="Navegación móvil">
+			{navigation.map((item) => (
+				<HeaderNavItem
+					label={item.label}
+					href={resolveHref(item.href)}
+					items={item.items?.map((subitem) => ({ ...subitem, href: resolveHref(subitem.href) }))}
+					variant="mobile"
+					isActive={isActive(item.href)}
+				/>
+			))}
+			<div class="border-b border-black/5 py-1 dark:border-white/5">
+			<HeaderNavItem label="Contacto" href={resolveHref(supportHref)} variant="mobile" />
+			</div>
+			<div class="mt-2 flex items-center justify-between gap-3 px-2 pt-2">
+				{cartHref && <a href={cartHref} class="rounded-xl px-3 py-2 text-sm text-black transition-colors duration-200 hover:bg-black/5 dark:text-white dark:hover:bg-white/10">Carrito</a>}
+				<DarkModeToggle />
+				<HeaderLoginLink href={loginHref} compact />
+			</div>
+		</nav>
+	</div>
+</header>

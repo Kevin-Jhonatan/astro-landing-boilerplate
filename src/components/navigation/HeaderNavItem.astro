@@ -1,0 +1,57 @@
+---
+interface NavLink {
+	label: string;
+	href: string;
+}
+
+interface Props extends NavLink {
+	items?: NavLink[];
+	isActive?: boolean;
+	variant?: 'desktop' | 'mobile';
+	class?: string;
+}
+
+const { label, href, items, isActive = false, variant = 'desktop', class: className = '' } = Astro.props;
+
+const linkStyle =
+	variant === 'mobile'
+		? 'block w-full rounded-xl px-4 py-3 text-sm font-medium text-black transition-colors duration-200 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-black dark:text-white dark:hover:bg-white/10 dark:focus-visible:outline-white'
+		: 'group relative inline-flex h-12 cursor-pointer items-center gap-2 text-[15px] font-medium text-black transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:bg-current after:transition-transform hover:after:scale-x-100 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black dark:text-white dark:focus-visible:outline-white';
+const activeStyle = isActive
+	? variant === 'mobile'
+		? 'bg-black/5 dark:bg-white/10'
+		: 'after:scale-x-100'
+	: '';
+---
+
+{variant === 'mobile' ? (
+	<div class:list={['border-b border-black/5 py-1 last:border-0 dark:border-white/5', className]}>
+		<a href={href} class:list={[linkStyle, activeStyle]} aria-current={isActive ? 'page' : undefined}>{label}</a>
+		{items?.map((item) => (
+			<a href={item.href} class="block rounded-xl py-2 pl-8 text-sm text-black transition-colors duration-200 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-black dark:text-white dark:hover:bg-white/10 dark:focus-visible:outline-white">
+				{item.label}
+			</a>
+		))}
+	</div>
+) : items?.length ? (
+	<div class:list={['relative', className]} x-data="{ open: false }" x-on:click.outside="open = false" x-on:keydown.escape.window="open = false">
+		<button type="button" class:list={[linkStyle, activeStyle]} x-on:click="open = !open" x-bind:aria-expanded="open" aria-haspopup="true">
+			{label}
+			<svg class="h-4 w-4 transition-transform duration-200" x-bind:class="open ? 'rotate-180' : ''" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+				<path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+			</svg>
+		</button>
+		<div class="absolute left-1/2 top-[calc(100%+10px)] z-20 w-56 -translate-x-1/2 rounded-2xl border border-black/10 bg-white/95 p-2 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#191919]/95" x-cloak x-show="open" x-transition>
+			{items.map((item) => (
+				<a href={item.href} class="group/item flex items-center justify-between rounded-xl px-3 py-3 text-sm text-black transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-black dark:text-white dark:hover:bg-white/10 dark:focus-visible:outline-white" x-on:click="open = false">
+					{item.label}
+					<svg class="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all group-hover/item:translate-x-0 group-hover/item:opacity-100" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+						<path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
+				</a>
+			))}
+		</div>
+	</div>
+) : (
+	<a href={href} class:list={[linkStyle, className, activeStyle]} aria-current={isActive ? 'page' : undefined}>{label}</a>
+)}

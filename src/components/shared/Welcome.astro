@@ -1,0 +1,25 @@
+---
+import DarkModeToggle from '../navigation/DarkModeToggle.astro';
+
+interface Props {
+	title?: string;
+	description?: string;
+	class?: string;
+}
+
+const {
+	title = 'Hello World with Alpinejs + Tailwind 4',
+	description = 'This is a simple landing page template with dark mode support by Kevin Jhonatan',
+	class: className = '',
+} = Astro.props;
+---
+
+<div class:list={['flex min-h-screen flex-col items-center justify-center bg-white text-black dark:bg-black dark:text-white', className]}>
+	<main class="text-center">
+		<h1 class="mb-4 text-4xl font-bold">{title}</h1>
+		<p class="mb-8 text-lg">{description}</p>
+		<div class="flex justify-center">
+			<DarkModeToggle />
+		</div>
+	</main>
+</div>

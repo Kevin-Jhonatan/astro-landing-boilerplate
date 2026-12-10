@@ -1,0 +1,45 @@
+---
+interface Step {
+	title: string;
+	description: string;
+}
+
+interface Props {
+	id?: string;
+	eyebrow?: string;
+	title?: string;
+	description?: string;
+	steps?: Step[];
+	class?: string;
+}
+
+const {
+	id = 'como-funciona',
+	eyebrow = 'Simple desde el inicio',
+	title = 'Empieza en tres pasos.',
+	description = 'Elige la opción que mejor encaja contigo y avanza a tu propio ritmo.',
+	steps = [
+		{ title: 'Elige tu plan', description: 'Compara las opciones y empieza con el nivel que necesitas hoy.' },
+		{ title: 'Activa tu acceso', description: 'Crea tu cuenta para consultar los recursos incluidos en tu plan.' },
+		{ title: 'Sigue creciendo', description: 'Explora, aprende y cambia de plan cuando necesites más.' },
+	],
+	class: className = '',
+} = Astro.props;
+---
+
+<section id={id} class:list={['mx-auto max-w-[1200px] scroll-mt-32 px-4 py-16 sm:py-20', className]}>
+	<div class="mx-auto max-w-2xl text-center">
+		<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">{eyebrow}</p>
+		<h2 class="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-5xl">{title}</h2>
+		<p class="mt-4 text-base leading-7 text-black/60 dark:text-white/60">{description}</p>
+	</div>
+	<ol class="mt-10 grid gap-4 md:grid-cols-3">
+		{steps.map((step, index) => (
+			<li class="rounded-3xl bg-black/[0.03] p-6 dark:bg-white/[0.04] sm:p-8">
+				<span class="grid h-10 w-10 place-items-center rounded-full border border-black/15 text-sm font-semibold dark:border-white/20">{String(index + 1).padStart(2, '0')}</span>
+				<h3 class="mt-6 text-xl font-semibold tracking-tight">{step.title}</h3>
+				<p class="mt-3 text-sm leading-6 text-black/60 dark:text-white/60">{step.description}</p>
+			</li>
+		))}
+	</ol>
+</section>

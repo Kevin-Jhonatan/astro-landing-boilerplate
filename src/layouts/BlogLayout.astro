@@ -1,0 +1,43 @@
+---
+import LandingLayout from './LandingLayout.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	ogType?: 'website' | 'article';
+	publishedTime?: Date | string;
+	articleSection?: string;
+	articleTags?: string[];
+}
+
+const { title, description, ogType = 'website', publishedTime, articleSection, articleTags } = Astro.props;
+const navigation = [
+	{ label: 'Inicio', href: '/' },
+	{
+		label: 'Producto',
+		href: '/#producto',
+		items: [
+			{ label: 'Qué incluye', href: '/#producto' },
+			{ label: 'Demo del producto', href: '/#demo' },
+			{ label: 'Cómo funciona', href: '/#como-funciona' },
+			{ label: 'Casos de uso', href: '/#para-quien' },
+			{ label: 'Novedades y roadmap', href: '/#actualizaciones' },
+		],
+	},
+	{ label: 'Planes', href: '/#planes' },
+	{ label: 'Novedades', href: '/blog/' },
+];
+---
+
+<LandingLayout
+	title={title}
+	description={description}
+	navigation={navigation}
+	supportHref="/#politicas"
+	ogType={ogType}
+	publishedTime={publishedTime}
+	articleSection={articleSection}
+	articleTags={articleTags}
+>
+	<slot />
+</LandingLayout>

@@ -1,0 +1,32 @@
+---
+type ButtonType = 'button' | 'submit' | 'reset';
+type ButtonVariant = 'primary' | 'secondary';
+
+interface Props {
+	type?: ButtonType;
+	variant?: ButtonVariant;
+	disabled?: boolean;
+	class?: string;
+}
+
+const { type = 'button', variant = 'primary', disabled = false, class: className = '' } = Astro.props;
+
+const variantClasses: Record<ButtonVariant, string> = {
+	primary:
+		'border border-transparent bg-black text-white hover:bg-black/75 dark:bg-white dark:text-black dark:hover:bg-white/80',
+	secondary:
+		'border border-black/15 text-black hover:bg-black/5 dark:border-white/20 dark:text-white dark:hover:bg-white/10',
+};
+---
+
+<button
+	type={type}
+	disabled={disabled}
+	class:list={[
+		'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:outline-white',
+		variantClasses[variant],
+		className,
+	]}
+>
+	<slot />
+</button>
