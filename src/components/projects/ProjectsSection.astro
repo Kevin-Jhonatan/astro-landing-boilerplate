@@ -1,0 +1,49 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import FeaturedProjectCard from './FeaturedProjectCard.astro';
+import type { Project } from '../../data/projects';
+
+interface Props {
+	projects: Project[];
+	spotlight?: Project;
+	spotlightVideoSrc?: string;
+	id?: string;
+	eyebrow?: string;
+	title?: string;
+	description?: string;
+	viewAllHref?: string;
+	viewAllLabel?: string;
+}
+
+const {
+	projects,
+	spotlight,
+	spotlightVideoSrc,
+	id = 'proyectos',
+	eyebrow = 'Trabajo seleccionado',
+	title = 'Proyectos que convierten ideas en productos.',
+	description = 'Una selección de plataformas, productos y experiencias digitales en las que he participado.',
+	viewAllHref,
+	viewAllLabel = 'Ver todos los proyectos',
+} = Astro.props;
+---
+
+<section id={id} class="mx-auto max-w-[1200px] scroll-mt-32 px-4 py-16 sm:py-20">
+	<div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+		<div class="max-w-2xl">
+			<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">{eyebrow}</p>
+			<h2 class="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-5xl">{title}</h2>
+			<p class="mt-4 text-base leading-7 text-black/60 dark:text-white/60">{description}</p>
+		</div>
+		{viewAllHref && (
+			<a href={viewAllHref} class="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-full border border-black/15 px-5 text-sm font-medium transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black dark:border-white/20 dark:hover:bg-white dark:hover:text-black dark:focus-visible:outline-white">
+				{viewAllLabel}
+				<svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</a>
+		)}
+	</div>
+	{spotlight && <FeaturedProjectCard project={spotlight} videoSrc={spotlightVideoSrc} />}
+	<div class="mt-9 grid gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
+		{projects.map((project, index) => <ProjectCard project={project} index={index + 1} />)}
+	</div>
+</section>

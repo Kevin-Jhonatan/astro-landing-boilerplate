@@ -31,6 +31,8 @@ const defaultNavigation: NavItem[] = [
 			{ label: 'Novedades y roadmap', href: `${homePath}#actualizaciones` },
 		],
 	},
+	{ label: 'Proyectos', href: '/proyectos/' },
+	{ label: 'Experiencia', href: '/experiencia/' },
 	{ label: 'Planes', href: `${homePath}#planes` },
 	{ label: 'Comparar', href: `${homePath}#comparacion` },
 	{ label: 'Preguntas', href: `${homePath}#preguntas` },
@@ -47,8 +49,16 @@ const {
 } = Astro.props;
 
 const isActive = (href: string) => {
+	if (href === '/proyectos/' || href === '/proyectos') {
+		return Astro.url.pathname.startsWith('/proyectos');
+	}
+
 	if (href === '/blog/' || href === '/blog') {
 		return Astro.url.pathname.startsWith('/blog');
+	}
+
+	if (href === '/experiencia/' || href === '/experiencia') {
+		return Astro.url.pathname.startsWith('/experiencia');
 	}
 
 	return href === '/' && Astro.url.pathname === '/';
@@ -66,7 +76,7 @@ const resolveHref = (href: string) => (href.startsWith('#') && homePath ? `${hom
 		<div class="relative flex min-h-[76px] min-w-0 items-center justify-between gap-3 rounded-[26px] border border-black/10 bg-white/90 px-4 text-black shadow-[0_16px_50px_rgba(0,0,0,0.08)] backdrop-blur-2xl sm:gap-5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:rounded-full dark:border-white/10 dark:bg-[#141414]/90 dark:text-white dark:shadow-[0_16px_50px_rgba(0,0,0,0.3)]">
 			<a href="/" class="relative z-10 inline-flex min-w-0 flex-1 items-center gap-2.5 rounded-full text-[27px] font-semibold tracking-[-0.06em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black sm:text-[30px] lg:w-fit lg:flex-none dark:focus-visible:outline-white" aria-label={`${brand}, inicio`}>
 				<span class="grid h-8 w-8 place-items-center rounded-xl border border-current text-[10px] font-bold tracking-[-0.08em]" aria-hidden="true">MA</span>
-				<span class="min-w-0 truncate">{brand}</span>
+				<span class="min-w-0 truncate pr-[0.06em]">{brand}</span>
 			</a>
 
 			<nav class="hidden items-center gap-7 lg:flex xl:gap-9" aria-label="Navegación principal">

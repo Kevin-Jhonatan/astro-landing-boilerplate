@@ -1,0 +1,97 @@
+---
+import type { Project } from '../../data/projects';
+
+interface Props {
+	project: Project;
+}
+
+const { project } = Astro.props;
+const media = project.media?.length
+	? project.media
+	: [{ type: 'image' as const, src: project.image, alt: project.imageAlt, layout: 'wide' as const }];
+const mediaCaptions = media.map((item) => item.caption ?? item.alt);
+const mediaLayouts = media.map((item) => item.type === 'image' ? item.layout : 'wide');
+const mediaTypes = media.map((item) => item.type);
+---
+
+<article class="mx-auto w-full max-w-[1200px] px-4 pb-20 pt-8 sm:pb-28 sm:pt-12">
+	<a class="group inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-black/60 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current dark:text-white/60 dark:hover:text-white" href="/proyectos/">
+		<svg class="h-4 w-4 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5 5-5-5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+		<span>Todos los proyectos</span>
+	</a>
+
+	<header class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-12">
+		<div class="max-w-3xl">
+			<p class="text-xs font-semibold uppercase tracking-[0.18em] text-black/55 dark:text-white/55">
+				{project.category}{project.year && <span class="ml-2">· {project.year}</span>}
+			</p>
+			<h1 class="mt-4 text-4xl font-semibold tracking-[-0.06em] sm:text-6xl lg:text-7xl">{project.title}</h1>
+			<p class="mt-5 max-w-2xl text-base leading-7 text-black/65 dark:text-white/65 sm:text-lg sm:leading-8">{project.description}</p>
+			<div class="mt-6">
+				<p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-black/45 dark:text-white/45">Tecnologías</p>
+				<p class="mt-2 text-sm leading-6 text-black/70 dark:text-white/70">
+					{project.technologies.map((technology, index) => (
+						<span>{index > 0 && <span class="mx-2 text-black/30 dark:text-white/30">/</span>}{technology}</span>
+					))}
+				</p>
+			</div>
+		</div>
+		<div class="lg:justify-self-end lg:pt-8">
+			{project.href && (
+				<a href={project.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-black px-5 text-sm font-medium text-white transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black dark:bg-white dark:text-black dark:hover:bg-white/80 dark:focus-visible:outline-white">
+					Visitar proyecto
+					<svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+				</a>
+			)}
+		</div>
+	</header>
+
+	<div class="mt-12 sm:mt-16" x-data={`{ activeIndex: 0, captions: ${JSON.stringify(mediaCaptions)}, layouts: ${JSON.stringify(mediaLayouts)}, types: ${JSON.stringify(mediaTypes)} }`}>
+		<p class="text-xs font-semibold uppercase tracking-[0.18em] text-black/50 dark:text-white/50">{media.length > 1 ? 'Galería del proyecto' : 'Vista del proyecto'}</p>
+		<div class="mt-5 grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+			<div class="order-1 border-t border-black/15 dark:border-white/15 lg:order-1" role="group" aria-label={`Índice de imágenes de ${project.title}`}>
+				{media.map((item, index) => (
+					<button
+						type="button"
+						x-on:mouseenter={`activeIndex = ${index}`}
+						x-on:focus={`activeIndex = ${index}`}
+						x-on:click={`activeIndex = ${index}`}
+						x-bind:aria-pressed={`activeIndex === ${index}`}
+						class="group flex min-h-[4.5rem] w-full cursor-pointer items-center gap-3 border-b border-black/10 px-1 text-left transition-colors last:border-b-0 hover:bg-black/[0.025] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-black dark:border-white/10 dark:hover:bg-white/[0.04] dark:focus-visible:outline-white sm:gap-4"
+					>
+						<span class="w-8 shrink-0 text-xs tabular-nums text-black/45 dark:text-white/45" x-bind:class={`activeIndex === ${index} ? 'text-black dark:text-white' : ''`}>{String(index + 1).padStart(2, '0')}</span>
+						<span class="min-w-0 flex-1">
+							<span class="block text-sm leading-5 font-medium text-black/70 transition-colors group-hover:text-black group-focus-visible:text-black dark:text-white/70 dark:group-hover:text-white dark:group-focus-visible:text-white" x-bind:class={`activeIndex === ${index} ? 'text-black dark:text-white' : ''`}>{item.caption ?? `${project.title} · ${index + 1}`}</span>
+							<span class="mt-1 block text-[11px] text-black/45 dark:text-white/45">{item.type === 'video' ? 'Video' : item.layout === 'portrait' ? 'Imagen vertical' : item.layout === 'square' ? 'Imagen cuadrada' : 'Imagen horizontal'}</span>
+						</span>
+						{project.year && <span class="shrink-0 text-xs tabular-nums text-black/45 dark:text-white/45">{project.year}</span>}
+					</button>
+				))}
+			</div>
+			<div class="order-2 min-w-0 lg:order-2">
+				<div class="relative mx-auto w-full overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-900" x-bind:class="types[activeIndex] === 'video' ? 'max-w-[960px]' : 'max-w-none'" x-bind:style="`aspect-ratio: ${layouts[activeIndex] === 'portrait' ? '425 / 768' : layouts[activeIndex] === 'square' ? '1 / 1' : '16 / 9'}; max-height: ${types[activeIndex] === 'video' ? '65vh' : 'none'}`">
+					{media.map((item, index) => (
+						<figure
+							class="absolute inset-0 m-0 grid place-items-center"
+							x-show={`activeIndex === ${index}`}
+							x-cloak={index === 0 ? undefined : true}
+							x-transition.opacity
+						>
+							{item.type === 'video' ? (
+								<video class="h-full w-full object-contain" src={item.src} poster={item.poster} controls autoplay muted playsinline preload="auto">
+									Tu navegador no puede reproducir este video.
+								</video>
+							) : (
+								<img class="h-full w-full object-contain" src={item.src} alt={item.alt} loading="lazy" />
+							)}
+						</figure>
+					))}
+				</div>
+				<div class="mt-4 flex items-start justify-between gap-4">
+					<p class="max-w-xl text-sm leading-6 text-black/60 dark:text-white/60" x-text="captions[activeIndex]"></p>
+					<p class="shrink-0 text-xs tabular-nums text-black/45 dark:text-white/45"><span x-text="String(activeIndex + 1).padStart(2, '0')"></span> / {String(media.length).padStart(2, '0')}</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</article>

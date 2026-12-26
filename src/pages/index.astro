@@ -17,8 +17,13 @@ import ResultsSection from '../components/sections/ResultsSection.astro';
 import ProductUpdates from '../components/sections/ProductUpdates.astro';
 import { subscriptionPlans } from '../data/subscription-plans';
 import { productUpdates } from '../data/product-updates';
+import ProjectsSection from '../components/projects/ProjectsSection.astro';
+import MoreProjectsSection from '../components/projects/MoreProjectsSection.astro';
+import { featuredProjects, otherProjects, spotlightProject } from '../data/projects';
+import ExperienceSection from '../components/experience/ExperienceSection.astro';
+import { experienceEntries } from '../data/experience';
 
-const heroVideoPoster = '/videos/hero-demo-poster.jpg';
+const heroVideoPoster = '/videos/my-bus-hero.webp';
 ---
 
 <LandingLayout
@@ -29,7 +34,7 @@ const heroVideoPoster = '/videos/hero-demo-poster.jpg';
 	preloadImage={heroVideoPoster}
 >
 	<HeroVideo
-		videoSrc="/videos/hero-demo.webm"
+		videoSrc="/videos/video.mp4"
 		videoPoster={heroVideoPoster}
 		eyebrow="Más posibilidades en una sola membresía"
 		title="Todo lo que necesitas."
@@ -38,9 +43,17 @@ const heroVideoPoster = '/videos/hero-demo-poster.jpg';
 		primaryAction={{ label: 'Explorar suscripciones', href: '#planes' }}
 		secondaryAction={{ label: 'Conocer beneficios', href: '#beneficios' }}
 		trustPoints={['Acceso inmediato', 'Cancela cuando quieras', 'Beneficios exclusivos']}
+		metrics={[
+			{ value: '600+', label: 'Proyectos completados' },
+			{ value: '50+', label: 'Marcas asociadas' },
+			{ value: '12+', label: 'Años de experiencia' },
+		]}
 	/>
 
 	<ProductDemo />
+	<ProjectsSection projects={featuredProjects} spotlight={spotlightProject} spotlightVideoSrc="/videos/video.mp4" viewAllHref="/proyectos/" />
+	<MoreProjectsSection projects={otherProjects} />
+	<ExperienceSection entries={experienceEntries} limit={3} viewAllHref="/experiencia/" />
 	<ProductFeatures />
 	<HowItWorks />
 	<BenefitsSection />

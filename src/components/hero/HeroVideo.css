@@ -1,0 +1,44 @@
+.sound-wave {
+	transform-box: fill-box;
+	transform-origin: center;
+	transition: opacity 180ms ease, stroke-width 180ms ease;
+}
+
+.sound-wave--muted {
+	opacity: 0.45;
+	stroke-width: 3;
+}
+
+.sound-wave--muted {
+	transform: scaleY(0.35);
+}
+
+.sound-wave--paused {
+	opacity: 0.72;
+}
+
+.sound-wave--playing {
+	animation: sound-wave-pulse 800ms ease-in-out infinite alternate;
+}
+
+.sound-wave--playing {
+	animation-delay: -400ms;
+}
+
+@keyframes sound-wave-pulse {
+	from {
+		transform: scaleY(0.35);
+		opacity: 0.65;
+	}
+
+	to {
+		transform: scaleY(1);
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sound-wave--playing {
+		animation: none;
+	}
+}

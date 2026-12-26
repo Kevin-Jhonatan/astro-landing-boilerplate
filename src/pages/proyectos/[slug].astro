@@ -1,0 +1,26 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import ProjectDetail from '../../components/projects/ProjectDetail.astro';
+import { projects, type Project } from '../../data/projects';
+
+export function getStaticPaths() {
+	return projects.map((project) => ({
+		params: { slug: project.slug },
+		props: { project },
+	}));
+}
+
+const { project } = Astro.props as { project: Project };
+---
+
+<LandingLayout
+	title={`${project.title} | Proyectos`}
+	description={project.description}
+	socialImage={project.image}
+	socialImageAlt={project.imageAlt}
+	ogType="article"
+	articleSection={project.category}
+	articleTags={project.technologies}
+>
+	<ProjectDetail project={project} />
+</LandingLayout>

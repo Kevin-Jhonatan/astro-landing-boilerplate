@@ -1,0 +1,17 @@
+---
+import LandingLayout from '../layouts/LandingLayout.astro';
+import ProjectsSection from '../components/projects/ProjectsSection.astro';
+import { projects } from '../data/projects';
+---
+
+<LandingLayout
+	title="Proyectos | My App"
+	description="Explora proyectos de productos digitales, plataformas web y experiencias de software."
+>
+	<ProjectsSection
+		projects={projects}
+	eyebrow="Archivo de proyectos"
+	title="Cada proyecto empieza con una necesidad real."
+	description="Productos digitales, plataformas y experiencias web pensados para convertir esa necesidad en una herramienta útil, clara y lista para crecer."
+	/>
+</LandingLayout>
