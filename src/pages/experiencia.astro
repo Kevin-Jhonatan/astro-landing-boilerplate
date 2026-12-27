@@ -1,0 +1,18 @@
+---
+import LandingLayout from '../layouts/LandingLayout.astro';
+import ExperienceSection from '../components/experience/ExperienceSection.astro';
+import { experienceEntries } from '../data/experience';
+---
+
+<LandingLayout
+	title="Experiencia profesional | My App"
+	description="Trayectoria profesional, roles y productos digitales en los que he participado."
+>
+	<ExperienceSection
+		entries={experienceEntries}
+		eyebrow="Trayectoria profesional"
+		title="Experiencia construyendo productos digitales."
+		description="Un recorrido completo por los roles, equipos y retos que han formado mi experiencia profesional."
+		id="experiencia-completa"
+	/>
+</LandingLayout>

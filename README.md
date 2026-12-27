@@ -54,6 +54,14 @@ src/
 │   │   ├── ResultsSection.astro
 │   │   ├── Testimonials.astro
 │   │   └── UseCases.astro
+│   ├── experience/
+│   │   └── ExperienceSection.astro
+│   ├── projects/
+│   │   ├── FeaturedProjectCard.astro
+│   │   ├── ProjectCard.astro
+│   │   ├── ProjectDetail.astro
+│   │   ├── ProjectSummaryCard.astro
+│   │   └── ProjectsSection.astro
 │   ├── shared/
 │   │   └── Welcome.astro
 │   ├── social/
@@ -74,6 +82,11 @@ src/
 ├── pages/
 │   ├── 404.astro
 │   ├── acceso-denegado.astro
+│   ├── experiencia.astro
+│   ├── index.astro
+│   ├── proyectos.astro
+│   ├── proyectos/
+│   │   └── [slug].astro
 │   └── blog/
 │       ├── index.astro
 │       └── [slug].astro
@@ -81,6 +94,8 @@ src/
 │   └── blog/
 │       └── *.md
 ├── data/
+│   ├── experience.ts
+│   ├── projects.ts
 │   ├── subscription-plans.ts
 │   ├── product-updates.ts
 │   └── site-contact.ts
@@ -167,6 +182,20 @@ card calculates and displays the discounted prices for both billing cycles.
 Reusable field validators live in `src/schemas/common.ts` and use Astro's
 `astro/zod` export. Define specific schemas next to the feature or form that
 uses them, and infer their TypeScript types from the schema.
+
+## Portfolio sections
+
+The homepage includes selected projects and a compact experience timeline. The
+full project index is available at `/proyectos/`, with detail pages generated
+from `src/data/projects.ts`. Cards link to a project detail page when it has
+multiple media items; single-media projects link directly to their destination.
+The full experience timeline is available at `/experiencia/` and is configured
+in `src/data/experience.ts`. Replace the clearly marked example work history
+with verified details before publishing.
+
+Project cards use a small hover lift with a stable hover target to avoid visual
+jitter. The FAQ uses a fixed desktop questions column so opening an answer does
+not resize the column. Both sections adapt to narrow screens.
 ## Features
 
 * Astro
