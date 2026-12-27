@@ -11,11 +11,12 @@ const projectNumber = String(index).padStart(2, '0');
 const destination = getProjectCardDestination(project);
 ---
 
-<a
+	<div class="group h-full pt-1">
+	<a
 	href={destination.href}
 	target={destination.isExternal ? '_blank' : undefined}
 	rel={destination.isExternal ? 'noopener noreferrer' : undefined}
-	class="group flex min-h-0 flex-col rounded-3xl border border-black/10 p-5 transition-colors hover:border-black/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black dark:border-white/10 dark:hover:border-white/25 dark:focus-visible:outline-white sm:min-h-64 sm:p-7"
+	class="group flex min-h-0 flex-col rounded-3xl border border-black/10 p-5 transition-[transform,border-color] duration-200 group-hover:-translate-y-1 group-hover:border-black/25 motion-reduce:transform-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black dark:border-white/10 dark:group-hover:border-white/25 dark:focus-visible:outline-white sm:min-h-64 sm:p-7"
 	aria-label={destination.label}
 >
 	<div class="flex items-center justify-between gap-4 border-b border-black/10 pb-5 dark:border-white/10">
@@ -36,3 +37,4 @@ const destination = getProjectCardDestination(project);
 		))}
 	</p>
 </a>
+	</div>

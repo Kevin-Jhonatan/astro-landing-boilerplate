@@ -10,7 +10,8 @@ const { project, videoSrc } = Astro.props;
 const destination = getProjectCardDestination(project);
 ---
 
-	<article class="group mt-9 overflow-hidden rounded-[2rem] bg-neutral-100 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_14px_35px_rgba(0,0,0,0.08)] motion-reduce:transform-none dark:bg-neutral-900 dark:hover:shadow-[0_14px_35px_rgba(0,0,0,0.3)]">
+	<div class="group relative mt-9 pt-1">
+	<article class="overflow-hidden rounded-[2rem] bg-neutral-100 transition-[transform,box-shadow] duration-200 group-hover:-translate-y-1 group-hover:shadow-[0_14px_35px_rgba(0,0,0,0.08)] motion-reduce:transform-none dark:bg-neutral-900 dark:group-hover:shadow-[0_14px_35px_rgba(0,0,0,0.3)]">
 		<a
 			href={destination.href}
 			target={destination.isExternal ? '_blank' : undefined}
@@ -59,3 +60,4 @@ const destination = getProjectCardDestination(project);
 		</div>
 		</a>
 	</article>
+	</div>

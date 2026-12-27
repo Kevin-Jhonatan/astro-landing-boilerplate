@@ -11,7 +11,8 @@ const projectNumber = String(index).padStart(2, '0');
 const destination = getProjectCardDestination(project);
 ---
 
-<article class="group flex h-full flex-col overflow-hidden rounded-3xl border border-black/10 bg-white transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-black/25 hover:shadow-[0_14px_35px_rgba(0,0,0,0.08)] motion-reduce:transform-none dark:border-white/10 dark:bg-neutral-950 dark:hover:border-white/25 dark:hover:shadow-[0_14px_35px_rgba(0,0,0,0.3)]">
+	<div class="group flex h-full flex-col pt-1">
+	<article class="flex h-full flex-col overflow-hidden rounded-3xl border border-black/10 bg-white transition-[transform,border-color,box-shadow] duration-200 group-hover:-translate-y-1 group-hover:border-black/25 group-hover:shadow-[0_14px_35px_rgba(0,0,0,0.08)] motion-reduce:transform-none dark:border-white/10 dark:bg-neutral-950 dark:group-hover:border-white/25 dark:group-hover:shadow-[0_14px_35px_rgba(0,0,0,0.3)]">
 	<a
 		href={destination.href}
 		target={destination.isExternal ? '_blank' : undefined}
@@ -43,4 +44,5 @@ const destination = getProjectCardDestination(project);
 			))}
 		</p>
 	</div>
-</article>
+	</article>
+</div>
