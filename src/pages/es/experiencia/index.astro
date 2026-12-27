@@ -1,0 +1,21 @@
+---
+import LandingLayout from '../../../layouts/LandingLayout.astro';
+import ExperienceSection from '../../../components/experience/ExperienceSection.astro';
+import { experienceEntries } from '../../../data/experience';
+import { getLocale, t } from '../../../i18n';
+
+const locale = getLocale(Astro.url.pathname);
+---
+
+<LandingLayout
+	title={t(locale, 'Experiencia profesional | My App')}
+	description={t(locale, 'Trayectoria profesional, roles y productos digitales en los que he participado.')}
+>
+	<ExperienceSection
+		entries={experienceEntries}
+		eyebrow={t(locale, 'Trayectoria profesional')}
+		title={t(locale, 'Experiencia construyendo productos digitales.')}
+		description={t(locale, 'Un recorrido completo por los roles, equipos y retos que han formado mi experiencia profesional.')}
+		id="experiencia-completa"
+	/>
+</LandingLayout>

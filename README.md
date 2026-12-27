@@ -10,6 +10,14 @@ Modern, reusable landing-page boilerplate for showcasing and promoting subscript
 * Tailwind CSS
 * Bun
 
+## Languages (i18n)
+
+The site ships in English and Spanish. English is the default and keeps the root URLs (for example, `/`, `/proyectos/`, and `/blog/`). Spanish pages live under `/es/` (for example, `/es/`, `/es/proyectos/`, and `/es/blog/`). The language control in the header switches to the matching page when one exists.
+
+Astro's built-in i18n routing is configured in `astro.config.mjs`. Shared UI copy is translated with `t(locale, 'Spanish source text')` from `src/i18n/index.ts`; `getLocale(pathname)` detects the current language and `localizePath(pathname, locale)` builds localized internal URLs. Keep Spanish as the source text for shared UI strings, adding the English translation to the `en` dictionary.
+
+To add a page, create its default English route under `src/pages/` and its Spanish counterpart under `src/pages/es/`. For blog posts, add Markdown files with `locale: en` or `locale: es` in the frontmatter and give each translated entry its own localized `slug`. When adding a translated article pair, add their slug mapping to `articleSlugs` in `src/i18n/index.ts` so the language switch stays on the corresponding article.
+
 
 ## Project Structure
 

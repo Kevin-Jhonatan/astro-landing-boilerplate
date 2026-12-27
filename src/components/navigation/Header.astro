@@ -2,6 +2,8 @@
 import DarkModeToggle from './DarkModeToggle.astro';
 import HeaderLoginLink from '../button/HeaderLoginLink.astro';
 import HeaderNavItem from './HeaderNavItem.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import { getLocale, localizePath, t } from '../../i18n';
 
 interface NavItem {
 	label: string;
@@ -18,7 +20,8 @@ interface Props {
 	class?: string;
 }
 
-const homePath = Astro.url.pathname === '/' ? '' : '/';
+const locale = getLocale(Astro.url.pathname);
+const homePath = locale === 'es' ? '/es/' : '';
 const defaultNavigation: NavItem[] = [
 	{
 		label: 'Producto',
@@ -31,11 +34,9 @@ const defaultNavigation: NavItem[] = [
 			{ label: 'Novedades y roadmap', href: `${homePath}#actualizaciones` },
 		],
 	},
+	{ label: 'Planes', href: `${homePath}#planes` },
 	{ label: 'Proyectos', href: '/proyectos/' },
 	{ label: 'Experiencia', href: '/experiencia/' },
-	{ label: 'Planes', href: `${homePath}#planes` },
-	{ label: 'Comparar', href: `${homePath}#comparacion` },
-	{ label: 'Preguntas', href: `${homePath}#preguntas` },
 	{ label: 'Novedades', href: '/blog/' },
 ];
 
@@ -49,22 +50,28 @@ const {
 } = Astro.props;
 
 const isActive = (href: string) => {
+	const pathname = Astro.url.pathname.replace(/^\/es(?=\/|$)/, '') || '/';
 	if (href === '/proyectos/' || href === '/proyectos') {
-		return Astro.url.pathname.startsWith('/proyectos');
+		return pathname.startsWith('/proyectos');
 	}
 
 	if (href === '/blog/' || href === '/blog') {
-		return Astro.url.pathname.startsWith('/blog');
+		return pathname.startsWith('/blog');
 	}
 
 	if (href === '/experiencia/' || href === '/experiencia') {
-		return Astro.url.pathname.startsWith('/experiencia');
+		return pathname.startsWith('/experiencia');
 	}
 
-	return href === '/' && Astro.url.pathname === '/';
+	return href === '/' && pathname === '/';
 };
 
-const resolveHref = (href: string) => (href.startsWith('#') && homePath ? `${homePath}${href}` : href);
+const resolveHref = (href: string) => {
+	const homeAnchored = href.startsWith('#') ? `${homePath}${href}` : href;
+	const [path, suffix = ''] = homeAnchored.split(/(?=[?#])/u, 2);
+	return `${localizePath(path || '/', locale)}${suffix}`;
+};
+const languageHref = localizePath(Astro.url.pathname, locale === 'en' ? 'es' : 'en');
 ---
 
 <header
@@ -74,17 +81,17 @@ const resolveHref = (href: string) => (href.startsWith('#') && homePath ? `${hom
 >
 	<div class="mx-auto w-full min-w-0 max-w-[1200px]">
 		<div class="relative flex min-h-[76px] min-w-0 items-center justify-between gap-3 rounded-[26px] border border-black/10 bg-white/90 px-4 text-black shadow-[0_16px_50px_rgba(0,0,0,0.08)] backdrop-blur-2xl sm:gap-5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:rounded-full dark:border-white/10 dark:bg-[#141414]/90 dark:text-white dark:shadow-[0_16px_50px_rgba(0,0,0,0.3)]">
-			<a href="/" class="relative z-10 inline-flex min-w-0 flex-1 items-center gap-2.5 rounded-full text-[27px] font-semibold tracking-[-0.06em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black sm:text-[30px] lg:w-fit lg:flex-none dark:focus-visible:outline-white" aria-label={`${brand}, inicio`}>
+			<a href={locale === 'es' ? '/es/' : '/'} class="relative z-10 inline-flex min-w-0 flex-1 items-center gap-2.5 rounded-full text-[27px] font-semibold tracking-[-0.06em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black sm:text-[30px] lg:w-fit lg:flex-none dark:focus-visible:outline-white" aria-label={`${brand}, ${t(locale, 'Inicio').toLowerCase()}`}>
 				<span class="grid h-8 w-8 place-items-center rounded-xl border border-current text-[10px] font-bold tracking-[-0.08em]" aria-hidden="true">MA</span>
 				<span class="min-w-0 truncate pr-[0.06em]">{brand}</span>
 			</a>
 
-			<nav class="hidden items-center gap-7 lg:flex xl:gap-9" aria-label="Navegación principal">
+			<nav class="hidden items-center gap-5 lg:flex xl:gap-7" aria-label={t(locale, 'Navegación principal')}>
 				{navigation.map((item) => (
 					<HeaderNavItem
-						label={item.label}
+						label={t(locale, item.label)}
 						href={resolveHref(item.href)}
-						items={item.items?.map((subitem) => ({ ...subitem, href: resolveHref(subitem.href) }))}
+						items={item.items?.map((subitem) => ({ ...subitem, label: t(locale, subitem.label), href: resolveHref(subitem.href) }))}
 						variant="desktop"
 						isActive={isActive(item.href)}
 					/>
@@ -101,10 +108,10 @@ const resolveHref = (href: string) => (href.startsWith('#') && homePath ? `${hom
 						</svg>
 					</a>
 				)}
-				<div class="mr-5"><HeaderNavItem label="Contacto" href={resolveHref(supportHref)} /></div>
-				<div class="mr-3 grid h-10 w-10 place-items-center rounded-full text-black dark:text-white">
+				<div class="mr-2 grid h-10 w-10 place-items-center rounded-full text-black dark:text-white">
 					<DarkModeToggle />
 				</div>
+				<LanguageSwitch locale={locale} href={languageHref} class="mr-3" />
 				<HeaderLoginLink href={loginHref} />
 			</div>
 
@@ -114,22 +121,20 @@ const resolveHref = (href: string) => (href.startsWith('#') && homePath ? `${hom
 			</button>
 		</div>
 
-		<nav id="mobile-navigation" class="mt-3 rounded-3xl border border-black/10 bg-white/95 p-3 text-black shadow-xl backdrop-blur-xl lg:hidden dark:border-white/10 dark:bg-[#141414]/95 dark:text-white" x-cloak x-show="mobileOpen" x-transition x-on:click="if ($event.target.closest('a')) mobileOpen = false" aria-label="Navegación móvil">
+		<nav id="mobile-navigation" class="mt-3 rounded-3xl border border-black/10 bg-white/95 p-3 text-black shadow-xl backdrop-blur-xl lg:hidden dark:border-white/10 dark:bg-[#141414]/95 dark:text-white" x-cloak x-show="mobileOpen" x-transition x-on:click="if ($event.target.closest('a')) mobileOpen = false" aria-label={t(locale, 'Navegación móvil')}>
 			{navigation.map((item) => (
 				<HeaderNavItem
-					label={item.label}
+					label={t(locale, item.label)}
 					href={resolveHref(item.href)}
-					items={item.items?.map((subitem) => ({ ...subitem, href: resolveHref(subitem.href) }))}
+					items={item.items?.map((subitem) => ({ ...subitem, label: t(locale, subitem.label), href: resolveHref(subitem.href) }))}
 					variant="mobile"
 					isActive={isActive(item.href)}
 				/>
 			))}
-			<div class="border-b border-black/5 py-1 dark:border-white/5">
-			<HeaderNavItem label="Contacto" href={resolveHref(supportHref)} variant="mobile" />
-			</div>
 			<div class="mt-2 flex items-center justify-between gap-3 px-2 pt-2">
 				{cartHref && <a href={cartHref} class="rounded-xl px-3 py-2 text-sm text-black transition-colors duration-200 hover:bg-black/5 dark:text-white dark:hover:bg-white/10">Carrito</a>}
 				<DarkModeToggle />
+				<LanguageSwitch locale={locale} href={languageHref} />
 				<HeaderLoginLink href={loginHref} compact />
 			</div>
 		</nav>

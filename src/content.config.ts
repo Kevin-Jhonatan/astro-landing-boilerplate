@@ -5,6 +5,8 @@ import { z } from 'astro/zod';
 const blog = defineCollection({
 	loader: glob({ base: './src/content/blog', pattern: '**/*.md' }),
 	schema: z.object({
+		slug: z.string(),
+		locale: z.enum(['en', 'es']).default('es'),
 		title: z.string(),
 		description: z.string(),
 		publishedAt: z.coerce.date(),

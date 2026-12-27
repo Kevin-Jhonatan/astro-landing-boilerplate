@@ -1,0 +1,29 @@
+---
+import type { Locale } from '../../i18n';
+
+interface Props {
+	locale: Locale;
+	href: string;
+	class?: string;
+}
+
+const { locale, href, class: className = '' } = Astro.props;
+const active = 'text-[11px] font-semibold tracking-[0.04em] text-black dark:text-white';
+const inactive = 'text-[11px] font-medium tracking-[0.04em] text-black/45 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current dark:text-white/45 dark:hover:text-white';
+---
+
+<div class:list={['inline-flex h-10 items-center gap-2.5', className]} role="group" aria-label={locale === 'en' ? 'Language' : 'Idioma'}>
+	{locale === 'en' ? (
+		<>
+			<span class={active} aria-current="true">EN</span>
+			<span class="select-none text-black/25 dark:text-white/25" aria-hidden="true">/</span>
+			<a class={inactive} href={href} aria-label="Switch to Spanish" lang="es">ES</a>
+		</>
+	) : (
+		<>
+			<a class={inactive} href={href} aria-label="Cambiar a inglés" lang="en">EN</a>
+			<span class="select-none text-black/25 dark:text-white/25" aria-hidden="true">/</span>
+			<span class={active} aria-current="true">ES</span>
+		</>
+	)}
+</div>

@@ -1,4 +1,5 @@
 ---
+import { getLocale, t } from '../../i18n';
 import ActionLink from '../button/ActionLink.astro';
 import './HeroVideo.css';
 
@@ -49,6 +50,7 @@ const {
 	fullScreen = true,
 	class: className = '',
 } = Astro.props;
+const locale = getLocale(Astro.url.pathname);
 
 	const reducedMotionCheck = videoSrc
 		? "if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { $refs.video.play().catch(() => { if (!muted) { muted = true; $refs.video.muted = true; $refs.video.play().catch(() => { playbackError = true; }); return; } playbackError = true; }); }"
@@ -80,7 +82,7 @@ const {
 			x-on:pause="playing = false"
 			x-on:error="playbackError = true"
 		>
-			Tu navegador no puede reproducir este video.
+			{t(locale, 'Tu navegador no puede reproducir este video.')}
 		</video>
 	) : imageSrc || videoPoster ? (
 		<img class="absolute inset-0 h-full w-full object-cover" src={imageSrc ?? videoPoster} alt={imageAlt} />
@@ -148,7 +150,7 @@ const {
 				]}
 				x-on:click="if (playing) { $refs.video.pause() } else { $refs.video.play().catch(() => { playbackError = true }) }"
 				x-bind:aria-pressed="playing"
-				x-bind:aria-label="playing ? 'Pausar video de fondo' : 'Reproducir video de fondo'"
+				x-bind:aria-label={`playing ? '${t(locale, 'Pausar video de fondo')}' : '${t(locale, 'Reproducir video de fondo')}'`}
 			>
 				<svg x-cloak x-show="playing" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
 					<path d="M6 4h3v12H6zM11 4h3v12h-3z" />
@@ -162,14 +164,14 @@ const {
 				class="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-md transition-colors hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 				x-on:click="muted = !muted; $refs.video.muted = muted"
 				x-bind:aria-pressed="!muted"
-				x-bind:aria-label="muted ? 'Activar sonido del video' : 'Silenciar video'"
+				x-bind:aria-label={`muted ? '${t(locale, 'Activar sonido del video')}' : '${t(locale, 'Silenciar video')}'`}
 			>
 				<svg class="h-6 w-6 overflow-visible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 					<path stroke-linecap="round" stroke-linejoin="round" d="M3 10v4m4-8v12m4-15v18m4-15v12m4-8v4" class="sound-wave" x-bind:class="muted ? 'sound-wave--muted' : (!playing ? 'sound-wave--paused' : 'sound-wave--playing')" />
 				</svg>
 			</button>
 			<p x-cloak x-show="playbackError" role="status" class="rounded-full bg-black/70 px-3 py-2 text-xs text-white">
-				No se pudo reproducir el video. Intenta de nuevo.
+				{t(locale, 'No se pudo reproducir el video. Intenta de nuevo.')}
 			</p>
 		</div>
 	)}

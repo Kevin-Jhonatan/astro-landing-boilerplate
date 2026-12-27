@@ -1,0 +1,28 @@
+---
+import LandingLayout from '../../../layouts/LandingLayout.astro';
+import ProjectDetail from '../../../components/projects/ProjectDetail.astro';
+import { projects, type Project } from '../../../data/projects';
+import { getLocale, t } from '../../../i18n';
+
+export function getStaticPaths() {
+	return projects.map((project) => ({
+		params: { slug: project.slug },
+		props: { project },
+	}));
+}
+
+const { project } = Astro.props as { project: Project };
+const locale = getLocale(Astro.url.pathname);
+---
+
+<LandingLayout
+	title={`${t(locale, project.title)} | ${t(locale, 'Proyectos')}`}
+	description={t(locale, project.description)}
+	socialImage={project.image}
+	socialImageAlt={project.imageAlt}
+	ogType="article"
+	articleSection={t(locale, project.category)}
+	articleTags={project.technologies}
+>
+	<ProjectDetail project={project} />
+</LandingLayout>

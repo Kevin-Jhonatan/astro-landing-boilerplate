@@ -4,6 +4,7 @@ import Footer from '../components/footer/Footer.astro';
 import FloatingButton from '../components/button/floating-whatsapp/FloatingButton.astro';
 import { floatingWhatsappHref as defaultWhatsappHref } from '../data/site-contact';
 import Layout from './Layout.astro';
+import { getLocale, t } from '../i18n';
 
 interface NavItem {
 	label: string;
@@ -35,7 +36,7 @@ const {
 	title,
 	description,
 	brand = 'My App',
-	company = 'Tu empresa',
+	company,
 	whatsappHref = defaultWhatsappHref,
 	supportHref,
 	navigation,
@@ -50,6 +51,8 @@ const {
 	noindex,
 	showFloatingWhatsAppImmediately = false,
 } = Astro.props;
+const locale = getLocale(Astro.url.pathname);
+const companyLabel = t(locale, company ?? 'Tu empresa');
 ---
 
 <Layout
@@ -65,11 +68,11 @@ const {
 	preloadImage={preloadImage}
 	noindex={noindex}
 >
-	<a href="#main-content" class="sr-only z-50 rounded-full bg-black px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 dark:bg-white dark:text-black">Saltar al contenido</a>
+	<a href="#main-content" class="sr-only z-50 rounded-full bg-black px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 dark:bg-white dark:text-black">{t(locale, 'Saltar al contenido')}</a>
 	<Header brand={brand} supportHref={supportHref} navigation={navigation} />
 	<main id="main-content" class="flex min-w-0 flex-1 flex-col pt-24 sm:pt-28">
 		<slot />
 	</main>
-	<Footer brand={brand} company={company} />
+	<Footer brand={brand} company={companyLabel} />
 	<FloatingButton href={whatsappHref} showImmediately={showFloatingWhatsAppImmediately} />
 </Layout>

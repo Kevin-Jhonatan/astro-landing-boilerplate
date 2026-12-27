@@ -1,0 +1,72 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import HeroVideo from '../../components/hero/HeroVideo.astro';
+import SubscriptionPlans from '../../components/subscription/SubscriptionPlans.astro';
+import BenefitsSection from '../../components/benefits/BenefitsSection.astro';
+import FAQSection from '../../components/sections/FAQSection.astro';
+import CallToActionSection from '../../components/sections/CallToActionSection.astro';
+import ProductFeatures from '../../components/sections/ProductFeatures.astro';
+import HowItWorks from '../../components/sections/HowItWorks.astro';
+import PlanComparison from '../../components/subscription/PlanComparison.astro';
+import SubscriptionTrust from '../../components/subscription/SubscriptionTrust.astro';
+import ProductDemo from '../../components/sections/ProductDemo.astro';
+import UseCases from '../../components/sections/UseCases.astro';
+import Testimonials from '../../components/sections/Testimonials.astro';
+import PoliciesContact from '../../components/sections/PoliciesContact.astro';
+import ResultsSection from '../../components/sections/ResultsSection.astro';
+import ProductUpdates from '../../components/sections/ProductUpdates.astro';
+import { subscriptionPlans } from '../../data/subscription-plans';
+import { productUpdates } from '../../data/product-updates';
+import ProjectsSection from '../../components/projects/ProjectsSection.astro';
+import MoreProjectsSection from '../../components/projects/MoreProjectsSection.astro';
+import { featuredProjects, otherProjects, spotlightProject } from '../../data/projects';
+import ExperienceSection from '../../components/experience/ExperienceSection.astro';
+import { experienceEntries } from '../../data/experience';
+import { getLocale, t } from '../../i18n';
+
+const heroVideoPoster = '/videos/my-bus-hero.webp';
+const locale = getLocale(Astro.url.pathname);
+---
+
+<LandingLayout
+	title={t(locale, 'Membresías flexibles para crecer | My App')}
+	description={t(locale, 'Descubre planes de suscripción flexibles con recursos exclusivos, ventajas para tu equipo y control total de tu membresía en My App.')}
+	socialImage={heroVideoPoster}
+	socialImageAlt={t(locale, 'Fotograma de demostración del lanzamiento y órbita del telescopio James Webb, NASA.')}
+	preloadImage={heroVideoPoster}
+>
+	<HeroVideo
+		videoSrc="/videos/video.mp4"
+		videoPoster={heroVideoPoster}
+		eyebrow={t(locale, 'Más posibilidades en una sola membresía')}
+		title={t(locale, 'Todo lo que necesitas.')}
+		highlight={t(locale, 'En un solo plan.')}
+		description={t(locale, 'Desbloquea recursos exclusivos, herramientas y beneficios pensados para acompañar cada etapa. Elige tu plan y cámbialo cuando lo necesites.')}
+		primaryAction={{ label: t(locale, 'Explorar suscripciones'), href: '#planes' }}
+		secondaryAction={{ label: t(locale, 'Conocer beneficios'), href: '#beneficios' }}
+		trustPoints={['Acceso inmediato', 'Cancela cuando quieras', 'Beneficios exclusivos'].map((value) => t(locale, value))}
+		metrics={[
+			{ value: '600+', label: t(locale, 'Proyectos completados') },
+			{ value: '50+', label: t(locale, 'Marcas asociadas') },
+			{ value: '12+', label: t(locale, 'Años de experiencia') },
+		]}
+	/>
+
+	<ProductDemo />
+	<ProjectsSection projects={featuredProjects} spotlight={spotlightProject} spotlightVideoSrc="/videos/video.mp4" viewAllHref="/proyectos/" />
+	<MoreProjectsSection projects={otherProjects} />
+	<ExperienceSection entries={experienceEntries} limit={3} viewAllHref="/experiencia/" />
+	<ProductFeatures />
+	<HowItWorks />
+	<BenefitsSection />
+	<UseCases />
+	<Testimonials />
+	<ResultsSection />
+	<ProductUpdates items={productUpdates} />
+	<SubscriptionPlans plans={subscriptionPlans} />
+	<PlanComparison plans={subscriptionPlans} />
+	<SubscriptionTrust />
+	<FAQSection />
+	<PoliciesContact />
+	<CallToActionSection />
+</LandingLayout>

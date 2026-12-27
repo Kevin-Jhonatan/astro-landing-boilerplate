@@ -9,6 +9,11 @@ const excludedSitemapPaths = new Set(['/404', '/404.html', '/acceso-denegado', '
 // https://astro.build/config
 export default defineConfig({
   site: 'https://astro-landing-template-kohl.vercel.app',
+  i18n: {
+    locales: ['en', 'es'],
+    defaultLocale: 'en',
+    routing: { prefixDefaultLocale: false },
+  },
   integrations: [
     alpinejs({ entrypoint: '/src/scripts/alpine.ts' }),
     sitemap({

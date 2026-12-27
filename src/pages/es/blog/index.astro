@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import BlogListing from '../../../components/blog/BlogListing.astro';
+import BlogLayout from '../../../layouts/BlogLayout.astro';
+import { getLocale, t } from '../../../i18n';
+
+const locale = getLocale(Astro.url.pathname);
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.locale === 'es'))
+	.sort((first, second) => second.data.publishedAt.getTime() - first.data.publishedAt.getTime());
+---
+
+<BlogLayout
+	title={t(locale, 'Noticias y actualizaciones | My App')}
+	description={t(locale, 'Conoce los avances, mejoras y novedades de My App.')}
+>
+	<BlogListing posts={posts} />
+</BlogLayout>

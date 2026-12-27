@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { t, type Locale } from '../i18n';
 
 interface Props {
 	title?: string;
@@ -29,12 +30,13 @@ const {
 	noindex = false,
 } = Astro.props;
 
+const locale = (Astro.currentLocale as Locale | undefined) ?? 'en';
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const absoluteSocialImage = Astro.site ? new URL(socialImage, Astro.site).href : socialImage;
 const publishedTimeValue = publishedTime instanceof Date ? publishedTime.toISOString() : publishedTime;
 ---
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang={locale} class="scroll-smooth">
 <head>
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />

@@ -1,4 +1,5 @@
 ---
+import { getLocale, t } from '../../i18n';
 import ActionLink from '../button/ActionLink.astro';
 
 interface Props {
@@ -32,6 +33,7 @@ const {
 	featuredLabel = 'Más elegido',
 	class: className = '',
 } = Astro.props;
+const locale = getLocale(Astro.url.pathname);
 
 if (discount !== undefined && (!Number.isFinite(discount) || discount < 0 || discount > 100)) {
 	throw new RangeError('El descuento debe ser un porcentaje entre 0 y 100.');
@@ -62,42 +64,42 @@ const discountedTotalAnnual = formatPrice(totalAnnual);
 			<span aria-hidden="true"></span>
 		)}
 		{featured ? (
-			<span class="whitespace-nowrap rounded-full border border-current/20 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em]">{featuredLabel}</span>
+	<span class="whitespace-nowrap rounded-full border border-current/20 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em]">{t(locale, featuredLabel)}</span>
 		) : (
 			<span aria-hidden="true"></span>
 		)}
 	</div>
-	<h3 class="text-xl font-semibold tracking-tight">{title}</h3>
-	<p class:list={['mt-2 line-clamp-3 min-h-[4.5rem] text-sm leading-6', featured ? 'opacity-65' : 'text-black/55 dark:text-white/55']}>{description}</p>
+	<h3 class="text-xl font-semibold tracking-tight">{t(locale, title)}</h3>
+	<p class:list={['mt-2 line-clamp-3 min-h-[4.5rem] text-sm leading-6', featured ? 'opacity-65' : 'text-black/55 dark:text-white/55']}>{t(locale, description)}</p>
 
 	<div class="mt-7 flex items-baseline gap-1">
 		{free ? (
-			<span class="text-5xl font-semibold tracking-[-0.06em]">Gratis</span>
+			<span class="text-5xl font-semibold tracking-[-0.06em]">{t(locale, 'Gratis')}</span>
 		) : (
 			<>
 				{hasDiscount && <s class:list={['mr-1 text-sm', featured ? 'opacity-65' : 'text-black/65 dark:text-white/70']} x-text={`billingCycle === 'monthly' ? '$${priceMonthly}' : '$${priceAnnual}'`}>${priceMonthly}</s>}
 				<span class="text-2xl font-medium">$</span>
 				<span class="text-5xl font-semibold tracking-[-0.06em]" x-text={`billingCycle === 'monthly' ? '${discountedMonthly}' : '${discountedAnnual}'`}>{discountedMonthly}</span>
-				<span class:list={['text-sm', featured ? 'opacity-65' : 'text-black/55 dark:text-white/55']}>/ mes</span>
+		<span class:list={['text-sm', featured ? 'opacity-65' : 'text-black/55 dark:text-white/55']}>{t(locale, '/ mes')}</span>
 			</>
 		)}
 	</div>
 	<p class:list={['mt-2 min-h-5 text-xs', featured ? 'opacity-65' : 'text-black/60 dark:text-white/70']}>
 		{free ? (
-			'Sin costo, para siempre'
+			t(locale, 'Sin costo, para siempre')
 		) : (
 			<>
-				<span x-show="billingCycle === 'monthly'">Facturado mes a mes</span>
-				<span x-show="billingCycle === 'annual'">Facturado </span>
+				<span x-show="billingCycle === 'monthly'">{t(locale, 'Facturado mes a mes')}</span>
+				<span x-show="billingCycle === 'annual'">{t(locale, 'Facturado')} </span>
 				{hasDiscount && <s x-show="billingCycle === 'annual'">${totalAnnual}</s>}
-				<span x-show="billingCycle === 'annual'"> ${discountedTotalAnnual} al año</span>
+				<span x-show="billingCycle === 'annual'"> ${discountedTotalAnnual} {t(locale, 'al año')}</span>
 			</>
 		)}
 	</p>
 
 	<ActionLink
 		href={href}
-		label={actionLabel ?? `Elegir ${title}`}
+		label={t(locale, actionLabel ?? `Elegir ${title}`)}
 		variant={featured ? 'inverse' : 'primary'}
 		class="mt-7 w-full"
 	/>
@@ -108,7 +110,7 @@ const discountedTotalAnnual = formatPrice(totalAnnual);
 				<svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
 					<path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 				</svg>
-				{feature}
+				{t(locale, feature)}
 			</li>
 		))}
 	</ul>

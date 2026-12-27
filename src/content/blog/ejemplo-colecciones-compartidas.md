@@ -1,4 +1,6 @@
 ---
+slug: colecciones-compartidas-para-equipos
+locale: es
 title: "Colecciones compartidas para equipos"
 description: "Una muestra de release para explicar una mejora colaborativa, quién puede usarla y cómo empezar."
 publishedAt: 2026-12-03

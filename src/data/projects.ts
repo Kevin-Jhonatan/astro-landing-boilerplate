@@ -1,3 +1,5 @@
+import { localizePath, type Locale } from '../i18n';
+
 export interface Project {
 	slug: string;
 	title: string;
@@ -21,22 +23,22 @@ export interface ProjectMedia {
 	caption?: string;
 }
 
-export function getProjectCardDestination(project: Project) {
+export function getProjectCardDestination(project: Project, locale: Locale = 'en') {
 	const media = project.media ?? [];
 	const imageCount = media.filter((item) => item.type === 'image').length;
 	const videoCount = media.filter((item) => item.type === 'video').length;
 	const hasGallery = imageCount > 1 || (imageCount > 0 && videoCount > 0);
-	const detailHref = `/proyectos/${project.slug}/`;
+	const detailHref = localizePath(`/proyectos/${project.slug}/`, locale);
 
 	if (hasGallery) {
-		return { href: detailHref, isExternal: false, label: `Ver detalles de ${project.title}` };
+		return { href: detailHref, isExternal: false, label: `${locale === 'en' ? 'View details for' : 'Ver detalles de'} ${project.title}` };
 	}
 
 	if (project.href) {
 		return { href: project.href, isExternal: true, label: `Visitar ${project.title}` };
 	}
 
-	return { href: detailHref, isExternal: false, label: `Ver detalles de ${project.title}` };
+	return { href: detailHref, isExternal: false, label: `${locale === 'en' ? 'View details for' : 'Ver detalles de'} ${project.title}` };
 }
 
 export const projects: Project[] = [

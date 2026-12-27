@@ -1,4 +1,5 @@
 ---
+import { getLocale, t } from '../../i18n';
 import type { CollectionEntry } from 'astro:content';
 import BlogCard from './BlogCard.astro';
 
@@ -7,14 +8,15 @@ interface Props {
 }
 
 const { posts } = Astro.props;
+const locale = getLocale(Astro.url.pathname);
 ---
 
 <section class="mx-auto max-w-[1200px] px-4 pb-20 pt-10 sm:pb-28 sm:pt-14">
 	<div class="max-w-3xl">
-		<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">Avances del producto</p>
-		<h1 class="mt-4 text-4xl font-semibold tracking-[-0.06em] sm:text-6xl">Novedades de My App.</h1>
+		<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">{t(locale, 'Avances del producto')}</p>
+		<h1 class="mt-4 text-4xl font-semibold tracking-[-0.06em] sm:text-6xl">{t(locale, 'Novedades de My App.')}</h1>
 		<p class="mt-5 max-w-2xl text-base leading-7 text-black/60 dark:text-white/60 sm:text-lg">
-			Mejoras, nuevas funciones y noticias sobre la evolución de nuestra membresía.
+			{t(locale, 'Mejoras, nuevas funciones y noticias sobre la evolución de nuestra membresía.')}
 		</p>
 	</div>
 
@@ -22,7 +24,7 @@ const { posts } = Astro.props;
 		<div class="mt-12 grid gap-4 md:grid-cols-2">
 			{posts.map((post) => (
 				<BlogCard
-					slug={post.id}
+					slug={post.data.slug}
 					title={post.data.title}
 					description={post.data.description}
 					category={post.data.category}
@@ -32,7 +34,7 @@ const { posts } = Astro.props;
 		</div>
 	) : (
 		<p class="mt-12 rounded-3xl border border-black/10 p-4 text-black/60 dark:border-white/10 dark:text-white/60">
-			Aún no hay novedades publicadas. Vuelve pronto para conocer las actualizaciones.
+			{t(locale, 'Aún no hay novedades publicadas. Vuelve pronto para conocer las actualizaciones.')}
 		</p>
 	)}
 </section>

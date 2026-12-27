@@ -2,16 +2,19 @@
 import LandingLayout from '../layouts/LandingLayout.astro';
 import ProjectsSection from '../components/projects/ProjectsSection.astro';
 import { projects } from '../data/projects';
+import { getLocale, t } from '../i18n';
+
+const locale = getLocale(Astro.url.pathname);
 ---
 
 <LandingLayout
-	title="Proyectos | My App"
-	description="Explora proyectos de productos digitales, plataformas web y experiencias de software."
+	title={t(locale, 'Proyectos | My App')}
+	description={t(locale, 'Explora proyectos de productos digitales, plataformas web y experiencias de software.')}
 >
 	<ProjectsSection
 		projects={projects}
-	eyebrow="Archivo de proyectos"
-	title="Cada proyecto empieza con una necesidad real."
-	description="Productos digitales, plataformas y experiencias web pensados para convertir esa necesidad en una herramienta útil, clara y lista para crecer."
+		eyebrow={t(locale, 'Archivo de proyectos')}
+		title={t(locale, 'Cada proyecto empieza con una necesidad real.')}
+		description={t(locale, 'Productos digitales, plataformas y experiencias web pensados para convertir esa necesidad en una herramienta útil, clara y lista para crecer.')}
 	/>
 </LandingLayout>

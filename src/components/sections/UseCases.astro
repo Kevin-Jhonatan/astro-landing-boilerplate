@@ -1,4 +1,6 @@
 ---
+import { getLocale, t } from '../../i18n';
+
 interface UseCase {
 	title: string;
 	audience: string;
@@ -26,20 +28,21 @@ const {
 	],
 	class: className = '',
 } = Astro.props;
+const locale = getLocale(Astro.url.pathname);
 ---
 
 <section id={id} class:list={['mx-auto max-w-[1200px] scroll-mt-32 px-4 py-16 sm:py-20', className]}>
 	<div class="mx-auto max-w-2xl text-center">
-		<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">{eyebrow}</p>
-		<h2 class="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-5xl">{title}</h2>
-		<p class="mt-4 text-base leading-7 text-black/60 dark:text-white/60">{description}</p>
+		<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">{t(locale, eyebrow)}</p>
+		<h2 class="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-5xl">{t(locale, title)}</h2>
+		<p class="mt-4 text-base leading-7 text-black/60 dark:text-white/60">{t(locale, description)}</p>
 	</div>
 	<div class="mt-10 grid gap-4 md:grid-cols-3">
 		{items.map((item) => (
 			<article class="rounded-3xl border border-black/10 p-6 dark:border-white/10 sm:p-8">
-				<p class="text-xs font-semibold uppercase tracking-[0.16em] text-black/60 dark:text-white/65">{item.audience}</p>
-				<h3 class="mt-4 text-xl font-semibold tracking-tight">{item.title}</h3>
-				<p class="mt-3 text-sm leading-6 text-black/60 dark:text-white/60">{item.description}</p>
+				<p class="text-xs font-semibold uppercase tracking-[0.16em] text-black/60 dark:text-white/65">{t(locale, item.audience)}</p>
+				<h3 class="mt-4 text-xl font-semibold tracking-tight">{t(locale, item.title)}</h3>
+				<p class="mt-3 text-sm leading-6 text-black/60 dark:text-white/60">{t(locale, item.description)}</p>
 			</article>
 		))}
 	</div>

@@ -1,4 +1,6 @@
 ---
+slug: biblioteca-mas-facil-de-explorar
+locale: es
 title: "Biblioteca más fácil de explorar"
 description: "Una actualización de muestra sobre cómo facilitar la búsqueda y organización de recursos en la biblioteca."
 publishedAt: 2026-12-10

@@ -1,4 +1,6 @@
 ---
+import { getLocale, t } from '../../i18n';
+
 interface Item {
 	title: string;
 	description: string;
@@ -23,19 +25,20 @@ const {
 	],
 	class: className = '',
 } = Astro.props;
+const locale = getLocale(Astro.url.pathname);
 ---
 
 <section id={id} class:list={['mx-auto max-w-[1200px] scroll-mt-32 px-4 py-16 sm:py-20', className]}>
 	<div class="rounded-3xl border border-black/10 p-6 dark:border-white/10 sm:p-10">
 		<div class="max-w-2xl">
-			<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">{eyebrow}</p>
-			<h2 class="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">{title}</h2>
+			<p class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55 dark:text-white/55">{t(locale, eyebrow)}</p>
+			<h2 class="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">{t(locale, title)}</h2>
 		</div>
 		<div class="mt-8 grid gap-6 sm:grid-cols-3">
 			{items.map((item) => (
 				<div>
-					<h3 class="font-semibold">{item.title}</h3>
-					<p class="mt-2 text-sm leading-6 text-black/60 dark:text-white/60">{item.description}</p>
+					<h3 class="font-semibold">{t(locale, item.title)}</h3>
+					<p class="mt-2 text-sm leading-6 text-black/60 dark:text-white/60">{t(locale, item.description)}</p>
 				</div>
 			))}
 		</div>
